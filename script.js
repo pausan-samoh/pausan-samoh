@@ -34,7 +34,7 @@ introSkip?.addEventListener("click", () => {
   if (introStopped) return;
   introStopped = true;
   intro?.classList.add("closing");
-  window.setTimeout(finishIntro, 850);
+  window.setTimeout(finishIntro, 650);
 });
 
 const playIntro = async () => {
@@ -61,17 +61,17 @@ const playIntro = async () => {
   }
 
   intro.classList.add("ready");
-  await wait(700);
+  await wait(500);
   if (introStopped) return;
   intro.classList.add("shrink");
-  await wait(1700);
+  await wait(1250);
   if (introStopped) return;
   setIntroMetrics();
   intro.classList.add("exit");
-  await wait(1400);
+  await wait(900);
   if (introStopped) return;
   intro.classList.add("closing");
-  await wait(850);
+  await wait(650);
   finishIntro();
 };
 
@@ -105,7 +105,7 @@ const updateHeader = () => header?.classList.toggle("scrolled", window.scrollY >
 updateHeader();
 window.addEventListener("scroll", updateHeader, { passive: true });
 
-const revealItems = document.querySelectorAll(".reveal");
+const revealItems = document.querySelectorAll(".reveal, .reveal-group");
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
