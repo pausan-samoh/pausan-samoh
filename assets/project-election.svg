@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Election Platform interface illustration</title>
+  <desc id="desc">Illustrative ballot dashboard with candidate rows and vote status</desc>
+  <rect width="800" height="500" fill="#000000"/>
+  <rect x="40" y="40" width="720" height="420" rx="16" fill="#181818" stroke="#313131" stroke-width="2"/>
+  <circle cx="72" cy="72" r="6" fill="#7C9BFF"/><circle cx="94" cy="72" r="6" fill="#79D7C7"/><circle cx="116" cy="72" r="6" fill="#F2C879"/>
+  <text x="72" y="132" fill="#F7F7F2" font-family="Manrope, sans-serif" font-size="28" font-weight="600">Election dashboard</text>
+  <text x="72" y="162" fill="#9B9B96" font-family="Manrope, sans-serif" font-size="14">Ballot flow and election data</text>
+  <rect x="72" y="198" width="430" height="64" rx="12" fill="#1F1F1F" stroke="#313131"/><circle cx="108" cy="230" r="16" fill="#7C9BFF"/><rect x="142" y="218" width="164" height="10" rx="5" fill="#F7F7F2"/><rect x="142" y="238" width="104" height="8" rx="4" fill="#6F6F6A"/>
+  <rect x="72" y="278" width="430" height="64" rx="12" fill="#1F1F1F" stroke="#313131"/><circle cx="108" cy="310" r="16" fill="#79D7C7"/><rect x="142" y="298" width="142" height="10" rx="5" fill="#F7F7F2"/><rect x="142" y="318" width="120" height="8" rx="4" fill="#6F6F6A"/>
+  <rect x="534" y="198" width="194" height="144" rx="12" fill="#272727"/><path d="M570 304V248h24v56zm42 0v-82h24v82zm42 0v-40h24v40z" fill="#7C9BFF"/><text x="570" y="326" fill="#9B9B96" font-family="Manrope, sans-serif" font-size="12">Live status</text>
+  <rect x="72" y="374" width="656" height="48" rx="8" fill="#7C9BFF"/><text x="344" y="404" fill="#10131C" font-family="Manrope, sans-serif" font-size="14" font-weight="600">Review ballot</text>
+</svg>

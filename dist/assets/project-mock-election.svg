@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Mock Election interface illustration</title>
+  <desc id="desc">Illustrative three step practice election guide</desc>
+  <rect width="800" height="500" fill="#000000"/>
+  <rect x="40" y="40" width="720" height="420" rx="16" fill="#181818" stroke="#313131" stroke-width="2"/>
+  <text x="72" y="112" fill="#F7F7F2" font-family="Manrope, sans-serif" font-size="28" font-weight="600">Practice before voting</text>
+  <text x="72" y="144" fill="#9B9B96" font-family="Manrope, sans-serif" font-size="14">A clear rehearsal of the election flow</text>
+  <path d="M154 250H646" stroke="#313131" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="154" cy="250" r="42" fill="#79D7C7"/><circle cx="400" cy="250" r="42" fill="#272727" stroke="#79D7C7" stroke-width="3"/><circle cx="646" cy="250" r="42" fill="#272727" stroke="#79D7C7" stroke-width="3"/>
+  <text x="143" y="260" fill="#101A18" font-family="Manrope, sans-serif" font-size="26" font-weight="600">1</text><text x="389" y="260" fill="#F7F7F2" font-family="Manrope, sans-serif" font-size="26" font-weight="600">2</text><text x="635" y="260" fill="#F7F7F2" font-family="Manrope, sans-serif" font-size="26" font-weight="600">3</text>
+  <text x="108" y="332" fill="#F7F7F2" font-family="Manrope, sans-serif" font-size="14" font-weight="600">Understand</text><text x="370" y="332" fill="#F7F7F2" font-family="Manrope, sans-serif" font-size="14" font-weight="600">Choose</text><text x="615" y="332" fill="#F7F7F2" font-family="Manrope, sans-serif" font-size="14" font-weight="600">Confirm</text>
+  <rect x="248" y="378" width="304" height="48" rx="8" fill="#79D7C7"/><text x="359" y="408" fill="#101A18" font-family="Manrope, sans-serif" font-size="14" font-weight="600">Start practice</text>
+</svg>
