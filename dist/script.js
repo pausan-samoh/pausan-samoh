@@ -27,7 +27,7 @@ const finishIntro = () => {
 
 const setIntroMetrics = () => {
   if (!intro) return;
-  intro.style.setProperty("--intro-exit-x", `${32 - window.innerWidth / 2}px`);
+  intro.style.setProperty("--intro-exit-x", `${-(window.innerWidth / 2 + 48)}px`);
 };
 
 introSkip?.addEventListener("click", () => {
