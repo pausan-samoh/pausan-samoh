@@ -63,11 +63,8 @@ const playIntro = async () => {
   intro.classList.add("ready");
   await wait(700);
   if (introStopped) return;
-  intro.classList.add("circle");
-  await wait(900);
-  if (introStopped) return;
   intro.classList.add("shrink");
-  await wait(900);
+  await wait(1700);
   if (introStopped) return;
   setIntroMetrics();
   intro.classList.add("exit");

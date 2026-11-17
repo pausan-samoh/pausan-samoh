@@ -157,8 +157,9 @@ p {
   border-radius: 50%;
   opacity: 0;
   transform: translate3d(-50%, -50%, 0) scale(1);
-  transition: opacity 500ms var(--curve), transform 800ms var(--curve);
+  transition: opacity 500ms var(--curve), transform 1600ms var(--curve);
   will-change: transform, opacity;
+  backface-visibility: hidden;
 }
 
 .intro-orb::after {
@@ -179,10 +180,6 @@ p {
 
 .intro.ready .intro-orb {
   opacity: 1;
-}
-
-.intro.circle .intro-orb {
-  transform: translate3d(-50%, -50%, 0) scale(0.6667);
 }
 
 .intro.shrink .intro-orb {
@@ -258,7 +255,6 @@ p {
   transform: translate3d(-50%, 0, 0);
 }
 
-.intro.circle .intro-name,
 .intro.shrink .intro-name,
 .intro.exit .intro-name {
   opacity: 0;
@@ -1439,7 +1435,7 @@ p {
   }
 
   .intro-orb {
-    transition: opacity 500ms var(--curve), transform 800ms var(--curve) !important;
+    transition: opacity 500ms var(--curve), transform 1600ms var(--curve) !important;
   }
 
   .intro.exit .intro-orb {
