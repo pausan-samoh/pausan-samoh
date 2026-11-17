@@ -133,7 +133,7 @@ p {
   border-radius: 50%;
   box-shadow: inset 0 0 0 2px rgba(124, 155, 255, 0.48);
   transform: translate3d(-50%, -50%, 0) scale(1);
-  transition: transform 650ms var(--curve);
+  transition: transform 850ms var(--curve);
   will-change: transform;
 }
 
@@ -157,7 +157,7 @@ p {
   border-radius: 50%;
   opacity: 0;
   transform: translate3d(-50%, -50%, 0) scale(1);
-  transition: opacity 500ms var(--curve), transform 1200ms var(--curve);
+  transition: opacity 500ms var(--curve), transform 1600ms var(--curve);
   will-change: transform, opacity;
   backface-visibility: hidden;
 }
@@ -187,7 +187,7 @@ p {
 }
 
 .intro.exit .intro-orb {
-  transition: opacity 500ms var(--curve), transform 900ms var(--curve);
+  transition: opacity 500ms var(--curve), transform 1200ms var(--curve);
   transform: translate3d(
       calc(-50% + var(--intro-exit-x, -100vw)),
       -50%,
@@ -1182,6 +1182,20 @@ p {
   transform: translateY(0);
 }
 
+.benefit-card.reveal,
+.project-card.reveal,
+.process-list > li.reveal,
+.journey-item.reveal {
+  transform: translateY(32px) scale(0.98);
+}
+
+.benefit-card.reveal.visible,
+.project-card.reveal.visible,
+.process-list > li.reveal.visible,
+.journey-item.reveal.visible {
+  transform: translateY(0) scale(1);
+}
+
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
@@ -1433,12 +1447,24 @@ p {
 
   .reveal,
   .reveal-group > * {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 700ms var(--curve), transform 700ms var(--curve) !important;
+    transition-delay: var(--reveal-delay) !important;
+  }
+
+  .reveal.visible,
+  .reveal-group.visible > * {
     opacity: 1;
-    transform: none;
-    transition: none;
+    transform: translateY(0);
   }
 
   .tagline-word {
+    color: rgba(247, 247, 242, 0.28);
+    transition: color 500ms var(--curve) !important;
+  }
+
+  .tagline-word.active {
     color: var(--text);
   }
 
@@ -1447,15 +1473,15 @@ p {
   }
 
   .intro-orb {
-    transition: opacity 500ms var(--curve), transform 1200ms var(--curve) !important;
+    transition: opacity 500ms var(--curve), transform 1600ms var(--curve) !important;
   }
 
   .intro.exit .intro-orb {
-    transition: opacity 500ms var(--curve), transform 900ms var(--curve) !important;
+    transition: opacity 500ms var(--curve), transform 1200ms var(--curve) !important;
   }
 
   .intro-curtain {
-    transition: transform 650ms var(--curve) !important;
+    transition: transform 850ms var(--curve) !important;
   }
 
   .intro-name {

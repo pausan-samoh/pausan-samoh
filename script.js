@@ -6,7 +6,6 @@ const year = document.querySelector("[data-current-year]");
 const intro = document.querySelector("[data-intro]");
 const introImage = document.querySelector("[data-intro-image]");
 const introSkip = document.querySelector("[data-intro-skip]");
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (year) year.textContent = new Date().getFullYear();
 
@@ -34,7 +33,7 @@ introSkip?.addEventListener("click", () => {
   if (introStopped) return;
   introStopped = true;
   intro?.classList.add("closing");
-  window.setTimeout(finishIntro, 650);
+  window.setTimeout(finishIntro, 850);
 });
 
 const playIntro = async () => {
@@ -61,17 +60,17 @@ const playIntro = async () => {
   }
 
   intro.classList.add("ready");
-  await wait(500);
+  await wait(700);
   if (introStopped) return;
   intro.classList.add("shrink");
-  await wait(1250);
+  await wait(1700);
   if (introStopped) return;
   setIntroMetrics();
   intro.classList.add("exit");
-  await wait(900);
+  await wait(1400);
   if (introStopped) return;
   intro.classList.add("closing");
-  await wait(650);
+  await wait(850);
   finishIntro();
 };
 
@@ -115,7 +114,7 @@ if ("IntersectionObserver" in window) {
         observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.12 }
+    { rootMargin: "0px 0px -12%", threshold: 0.15 }
   );
   revealItems.forEach((item) => revealObserver.observe(item));
 } else {
@@ -148,7 +147,6 @@ if ("IntersectionObserver" in window) {
 }
 
 const tagline = document.querySelector("[data-tagline]");
-const reducedMotion = prefersReducedMotion;
 
 if (tagline) {
   const words = tagline.textContent.trim().split(/\s+/);
@@ -163,7 +161,7 @@ if (tagline) {
   });
 
   const wordElements = tagline.querySelectorAll(".tagline-word");
-  if (reducedMotion || !("IntersectionObserver" in window)) {
+  if (!("IntersectionObserver" in window)) {
     wordElements.forEach((word) => word.classList.add("active"));
   } else {
     const wordObserver = new IntersectionObserver(
