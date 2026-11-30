@@ -146,6 +146,103 @@ if ("IntersectionObserver" in window) {
   sections.forEach((section) => sectionObserver.observe(section));
 }
 
+const projectReview = document.querySelector("#project-review");
+
+if (projectReview?.showModal) {
+  const gallery = projectReview.querySelector("[data-review-gallery]");
+  const controls = projectReview.querySelector("[data-review-controls]");
+  const previous = projectReview.querySelector("[data-review-prev]");
+  const next = projectReview.querySelector("[data-review-next]");
+  const count = projectReview.querySelector("[data-review-count]");
+  const liveLink = projectReview.querySelector("[data-review-link]");
+  const reviewTitle = projectReview.querySelector("[data-review-title]");
+  const reviewCategory = projectReview.querySelector("[data-review-category]");
+  const reviewSummary = projectReview.querySelector("[data-review-summary]");
+  const reviewDescription = projectReview.querySelector("[data-review-description]");
+  let trigger;
+
+  const currentSlide = () => Math.round(gallery.scrollLeft / (gallery.clientWidth || 1));
+
+  const updateGallery = () => {
+    const total = gallery.childElementCount;
+    const index = currentSlide();
+    const label = `ภาพ ${index + 1} / ${total}`;
+    if (count.textContent === label) return;
+    count.textContent = label;
+    previous.setAttribute("aria-disabled", String(index <= 0));
+    next.setAttribute("aria-disabled", String(index >= total - 1));
+  };
+
+  const moveSlide = (direction) => {
+    const index = currentSlide() + direction;
+    if (index < 0 || index >= gallery.childElementCount) return;
+    gallery.scrollTo({
+      left: index * gallery.clientWidth,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  };
+
+  gallery.addEventListener("scroll", updateGallery, { passive: true });
+  previous.addEventListener("click", () => moveSlide(-1));
+  next.addEventListener("click", () => moveSlide(1));
+  gallery.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    moveSlide(event.key === "ArrowLeft" ? -1 : 1);
+  });
+  projectReview.addEventListener("close", () => {
+    body.classList.remove("project-review-open");
+    trigger?.focus({ preventScroll: true });
+  });
+
+  document.querySelectorAll(".project-card").forEach((card) => {
+    const title = card.querySelector(".project-copy h3").textContent.trim();
+    const category = card.querySelector(".project-meta .caption-4").textContent.trim();
+    const summary = card.querySelector(".project-copy p").textContent.trim();
+    const description = card.querySelector(".project-hover-copy .body-6").textContent.trim();
+    const preview = card.querySelector(".project-hover-detail");
+    const cover = preview.querySelector("figure");
+    const additional = card.querySelector("[data-review-images]");
+    const projectLink = card.querySelector(":scope > .project-link");
+    const actions = document.createElement("div");
+    const button = document.createElement("button");
+    actions.className = "project-card-actions";
+    button.className = "project-review-button button-sm";
+    button.type = "button";
+    button.textContent = "ดูรีวิว";
+    button.setAttribute("aria-label", `ดูรีวิว ${title}`);
+    button.setAttribute("aria-haspopup", "dialog");
+    actions.append(button);
+    if (projectLink) actions.append(projectLink);
+    card.insertBefore(actions, preview);
+    card.querySelector(".project-status")?.remove();
+    card.removeAttribute("tabindex");
+    card.classList.add("project-card--review");
+    preview.inert = true;
+    preview.setAttribute("aria-hidden", "true");
+
+    button.addEventListener("click", () => {
+      reviewTitle.textContent = title;
+      reviewCategory.textContent = category;
+      reviewSummary.textContent = summary;
+      reviewDescription.textContent = description;
+      gallery.replaceChildren(cover.cloneNode(true));
+      if (additional) gallery.append(additional.content.cloneNode(true));
+      controls.hidden = gallery.childElementCount < 2;
+      gallery.tabIndex = controls.hidden ? -1 : 0;
+      liveLink.hidden = !projectLink;
+      if (projectLink) liveLink.href = projectLink.href;
+      else liveLink.removeAttribute("href");
+      trigger = button;
+      projectReview.showModal();
+      body.classList.add("project-review-open");
+      projectReview.scrollTop = 0;
+      gallery.scrollLeft = 0;
+      updateGallery();
+    });
+  });
+}
+
 const tagline = document.querySelector("[data-tagline]");
 
 if (tagline) {
