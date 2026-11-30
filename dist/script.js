@@ -160,15 +160,20 @@ if (projectReview?.showModal) {
   const reviewSummary = projectReview.querySelector("[data-review-summary]");
   const reviewDescription = projectReview.querySelector("[data-review-description]");
   let trigger;
+  let activeSlide;
 
   const currentSlide = () => Math.round(gallery.scrollLeft / (gallery.clientWidth || 1));
 
   const updateGallery = () => {
     const total = gallery.childElementCount;
     const index = currentSlide();
-    const label = `ภาพ ${index + 1} / ${total}`;
-    if (count.textContent === label) return;
-    count.textContent = label;
+    const slide = gallery.children[index];
+    if (!slide || slide === activeSlide) return;
+
+    activeSlide?.classList.remove("is-current");
+    slide.classList.add("is-current");
+    activeSlide = slide;
+    count.textContent = `ภาพ ${index + 1} / ${total}`;
     previous.setAttribute("aria-disabled", String(index <= 0));
     next.setAttribute("aria-disabled", String(index >= total - 1));
   };
@@ -207,11 +212,12 @@ if (projectReview?.showModal) {
     const actions = document.createElement("div");
     const button = document.createElement("button");
     actions.className = "project-card-actions";
-    button.className = "project-review-button button-sm";
+    button.className = "project-review-button project-review-trigger button-sm";
     button.type = "button";
     button.textContent = "ดูรีวิว";
     button.setAttribute("aria-label", `ดูรีวิว ${title}`);
     button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-controls", projectReview.id);
     actions.append(button);
     if (projectLink) actions.append(projectLink);
     card.insertBefore(actions, preview);

@@ -961,13 +961,22 @@ p {
 
 .project-card-actions {
   display: grid;
-  justify-items: start;
   justify-self: end;
   gap: 8px;
 }
 
 .project-card-actions .project-link {
-  justify-self: start;
+  justify-self: center;
+  padding: 8px 4px;
+  color: var(--text-muted);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.project-card-actions .project-link:hover {
+  color: var(--text);
+  transform: none;
 }
 
 .project-card--review .project-hover-detail {
@@ -1004,6 +1013,20 @@ p {
   cursor: default;
 }
 
+.project-review-trigger {
+  min-width: 112px;
+  padding-inline: 16px;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: transparent;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.project-review-trigger:hover:not([aria-disabled="true"]) {
+  background: var(--accent-hover);
+}
+
 body.project-review-open {
   overflow: hidden;
 }
@@ -1025,6 +1048,15 @@ body.project-review-open {
 
 .project-review::backdrop {
   background: rgba(0, 0, 0, 0.78);
+}
+
+.project-review[open]::backdrop {
+  animation: project-review-fade 300ms var(--curve) both;
+}
+
+@keyframes project-review-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .project-review-content {
@@ -1139,6 +1171,65 @@ body.project-review-open {
 
 .project-review .project-link {
   margin-top: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-review[open] {
+    animation: project-review-open 500ms var(--curve) both;
+  }
+
+  .project-review[open] :is(.project-review-summary, .project-review-description, .project-review-gallery) {
+    animation: project-review-content-in 400ms var(--curve) both;
+  }
+
+  .project-review[open] .project-review-description {
+    animation-delay: 60ms;
+  }
+
+  .project-review[open] .project-review-gallery {
+    animation-delay: 120ms;
+  }
+
+  .project-review-gallery > figure > :is(img, .project-review-image-frame, figcaption) {
+    opacity: 0.6;
+    transform: translateY(8px) scale(0.98);
+    transition: opacity 350ms var(--curve), transform 500ms var(--curve);
+  }
+
+  .project-review-gallery > figure.is-current > :is(img, .project-review-image-frame, figcaption) {
+    opacity: 1;
+    transform: none;
+  }
+
+  @keyframes project-review-open {
+    from { opacity: 0; transform: translateY(16px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes project-review-content-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-review[open] {
+    animation: project-review-fade 240ms var(--curve) both;
+  }
+
+  .project-review[open],
+  .project-review[open]::backdrop {
+    animation-duration: 240ms !important;
+  }
+
+  .project-review-gallery > figure.is-current > :is(img, .project-review-image-frame, figcaption) {
+    animation: project-review-fade 300ms var(--curve) both;
+    animation-duration: 300ms !important;
+  }
+
+  .project-review-trigger:active:not([aria-disabled="true"]) {
+    transform: none;
+  }
 }
 
 @media (721px <= width <= 960px) {
