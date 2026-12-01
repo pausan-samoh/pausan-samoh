@@ -104,6 +104,114 @@ const updateHeader = () => header?.classList.toggle("scrolled", window.scrollY >
 updateHeader();
 window.addEventListener("scroll", updateHeader, { passive: true });
 
+const portraitHanger = document.querySelector("[data-portrait-hanger]");
+if (portraitHanger) {
+  const badge = portraitHanger.querySelector("[data-portrait-badge]");
+  const cord = portraitHanger.querySelector("[data-portrait-cord]");
+  const handle = portraitHanger.querySelector("[data-portrait-handle]");
+  const stage = portraitHanger.closest(".hero-stage");
+  const reduceBadgeMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  let position = { x: 0, y: 0 };
+  let drag;
+  let swingFrame;
+
+  portraitHanger.dataset.draggable = "";
+  handle.hidden = false;
+
+  const positionBadge = (x, y, strapLength) => {
+    position = { x, y };
+    const drop = strapLength + y;
+    portraitHanger.style.setProperty("--badge-x", `${x}px`);
+    portraitHanger.style.setProperty("--badge-y", `${y}px`);
+    portraitHanger.style.setProperty("--badge-angle", `${clamp(-x * 0.14, -17, 17)}deg`);
+    portraitHanger.style.setProperty("--cord-angle", `${-Math.atan2(x, drop)}rad`);
+    portraitHanger.style.setProperty("--cord-stretch", Math.hypot(x, drop) / strapLength);
+  };
+
+  const settleBadge = (x, y, strapLength) => {
+    window.cancelAnimationFrame(swingFrame);
+    if (reduceBadgeMotion.matches || (x === 0 && y === 0)) {
+      positionBadge(0, 0, strapLength);
+      return;
+    }
+
+    const start = performance.now();
+    const swing = (now) => {
+      const elapsed = (now - start) / 1000;
+      if (elapsed >= 1.1) {
+        positionBadge(0, 0, strapLength);
+        return;
+      }
+
+      const falloff = Math.exp(-4.5 * elapsed);
+      positionBadge(x * falloff * Math.cos(12 * elapsed), y * falloff * Math.cos(15 * elapsed), strapLength);
+      swingFrame = window.requestAnimationFrame(swing);
+    };
+    swingFrame = window.requestAnimationFrame(swing);
+  };
+
+  badge.addEventListener("pointerdown", (event) => {
+    if (drag || !event.isPrimary || event.button !== 0) return;
+
+    window.cancelAnimationFrame(swingFrame);
+    const bounds = portraitHanger.getBoundingClientRect();
+    const stageBounds = stage.getBoundingClientRect();
+    const reach = bounds.width * 0.45;
+    drag = {
+      id: event.pointerId,
+      pointerX: event.clientX - position.x,
+      pointerY: event.clientY - position.y,
+      left: -clamp(bounds.left - stageBounds.left - 8, 0, reach),
+      right: clamp(stageBounds.right - bounds.right - 8, 0, reach),
+      strapLength: cord.offsetHeight,
+    };
+    event.target.setPointerCapture(event.pointerId);
+    portraitHanger.classList.add("is-dragging");
+  });
+
+  badge.addEventListener("pointermove", (event) => {
+    if (drag?.id !== event.pointerId) return;
+
+    const x = clamp(event.clientX - drag.pointerX, drag.left, drag.right);
+    const y = clamp(event.clientY - drag.pointerY, -36, 52);
+    positionBadge(x, y, drag.strapLength);
+  });
+
+  const releaseBadge = (event) => {
+    if (drag?.id !== event.pointerId) return;
+
+    const { strapLength } = drag;
+    drag = undefined;
+    portraitHanger.classList.remove("is-dragging");
+    settleBadge(position.x, position.y, strapLength);
+  };
+
+  badge.addEventListener("pointerup", releaseBadge);
+  badge.addEventListener("pointercancel", releaseBadge);
+  badge.addEventListener("lostpointercapture", releaseBadge);
+
+  handle.addEventListener("click", (event) => {
+    if (!event.detail) settleBadge(-22, 4, cord.offsetHeight);
+  });
+}
+
+const desktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+document.querySelectorAll(".proof-grid > div").forEach((card) => {
+  card.addEventListener("pointermove", (event) => {
+    if (!desktopPointer.matches || event.pointerType !== "mouse") return;
+
+    const { left, top } = card.getBoundingClientRect();
+    card.style.setProperty("--glass-x", `${event.clientX - left - card.clientLeft}px`);
+    card.style.setProperty("--glass-y", `${event.clientY - top - card.clientTop}px`);
+    card.classList.add("glass-hover");
+  }, { passive: true });
+
+  const restoreCorner = () => card.classList.remove("glass-hover");
+  card.addEventListener("pointerleave", restoreCorner);
+  card.addEventListener("pointercancel", restoreCorner);
+});
+
 const revealItems = document.querySelectorAll(".reveal, .reveal-group");
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver(
@@ -114,7 +222,7 @@ if ("IntersectionObserver" in window) {
         observer.unobserve(entry.target);
       });
     },
-    { rootMargin: "0px 0px -12%", threshold: 0.15 }
+    { rootMargin: "0px 0px -5%", threshold: 0.08 }
   );
   revealItems.forEach((item) => revealObserver.observe(item));
 } else {
@@ -150,6 +258,7 @@ const projectReview = document.querySelector("#project-review");
 
 if (projectReview?.showModal) {
   const gallery = projectReview.querySelector("[data-review-gallery]");
+  const progress = projectReview.querySelector("[data-review-progress]");
   const controls = projectReview.querySelector("[data-review-controls]");
   const previous = projectReview.querySelector("[data-review-prev]");
   const next = projectReview.querySelector("[data-review-next]");
@@ -161,50 +270,101 @@ if (projectReview?.showModal) {
   const reviewSummary = projectReview.querySelector("[data-review-summary]");
   const reviewDescription = projectReview.querySelector("[data-review-description]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const imageDuration = 5000;
   let trigger;
   let activeSlide;
   let activeVideo;
   let hasVideos;
+  let slideCount;
   let galleryVisible;
   let playing;
   let advanceTimer;
+  let progressFrame;
+  let imageDeadline;
+  let imageTimeLeft = imageDuration;
+  let slideFrame;
   let settleTimer;
   let pressedBackdrop = false;
 
   const currentSlide = () => Math.round(gallery.scrollLeft / (gallery.clientWidth || 1));
 
+  const updateProgress = (now) => {
+    if (progress.hidden) return;
+
+    if (imageDeadline !== undefined) {
+      progress.value = 1 - Math.max(0, imageDeadline - now) / imageDuration;
+    } else if (activeVideo && Number.isFinite(activeVideo.duration) && activeVideo.duration > 0) {
+      progress.value = activeVideo.currentTime / activeVideo.duration;
+    }
+  };
+
   const pauseSlide = () => {
+    const now = performance.now();
+    updateProgress(now);
+    if (imageDeadline !== undefined) {
+      imageTimeLeft = Math.max(0, imageDeadline - now);
+      imageDeadline = undefined;
+    }
     window.clearTimeout(advanceTimer);
+    window.cancelAnimationFrame(progressFrame);
+    progressFrame = undefined;
     activeVideo?.pause();
   };
 
   const moveSlide = (direction, wrap = false) => {
-    const total = gallery.childElementCount;
-    if (!projectReview.open || total < 2) return;
+    if (!projectReview.open || slideCount < 2) return;
 
     const target = currentSlide() + direction;
-    const pastEdge = target < 0 || target >= total;
-    if (pastEdge && !wrap) return;
+    const lastAllowedSlide = wrap ? slideCount : slideCount - 1;
+    if (target < 0 || target > lastAllowedSlide) return;
 
     pauseSlide();
-    gallery.scrollTo({
-      left: ((target + total) % total) * gallery.clientWidth,
-      behavior: pastEdge || reducedMotion.matches ? "instant" : "smooth",
-    });
+    window.clearTimeout(settleTimer);
+    settleTimer = undefined;
+    window.cancelAnimationFrame(slideFrame);
+    gallery.classList.add("is-sliding");
+
+    const from = gallery.scrollLeft;
+    const started = performance.now();
+    const duration = reducedMotion.matches ? 330 : 500;
+    const slide = (now) => {
+      const elapsed = Math.min((now - started) / duration, 1);
+      const eased = 1 - (1 - elapsed) ** 3;
+      gallery.scrollLeft = from + (target * gallery.clientWidth - from) * eased;
+
+      if (elapsed < 1) {
+        slideFrame = window.requestAnimationFrame(slide);
+        return;
+      }
+
+      slideFrame = undefined;
+      gallery.classList.remove("is-sliding");
+      updateGallery();
+    };
+
+    slideFrame = window.requestAnimationFrame(slide);
   };
 
-  const canPlay = () => projectReview.open && playing && galleryVisible && settleTimer === undefined;
+  const canPlay = () => projectReview.open && playing && galleryVisible
+    && settleTimer === undefined && slideFrame === undefined;
+
+  const drawProgress = (now) => {
+    updateProgress(now);
+    progressFrame = canPlay() ? window.requestAnimationFrame(drawProgress) : undefined;
+  };
 
   const scheduleAdvance = () => {
-    window.clearTimeout(advanceTimer);
-    if (!controls.hidden) advanceTimer = window.setTimeout(() => moveSlide(1, true), 5000);
+    if (controls.hidden || imageDeadline !== undefined) return;
+
+    imageDeadline = performance.now() + imageTimeLeft;
+    advanceTimer = window.setTimeout(() => moveSlide(1, true), imageTimeLeft);
   };
 
   const playSlide = () => {
     if (!canPlay() || !activeSlide) return;
 
     const video = activeVideo;
-    if (!video) {
+    if (!video || imageDeadline !== undefined) {
       scheduleAdvance();
     } else if (video.ended) {
       moveSlide(1, true);
@@ -213,10 +373,19 @@ if (projectReview?.showModal) {
         if (canPlay() && video === activeVideo) scheduleAdvance();
       });
     }
+
+    if (!progress.hidden && progressFrame === undefined) {
+      progressFrame = window.requestAnimationFrame(drawProgress);
+    }
   };
 
   const updateGallery = () => {
-    const index = currentSlide();
+    let index = currentSlide();
+    if (index === slideCount) {
+      gallery.scrollTo({ left: 0, behavior: "instant" });
+      index = 0;
+    }
+
     const slide = gallery.children[index];
     if (slide && slide !== activeSlide) {
       activeSlide?.classList.remove("is-current");
@@ -224,11 +393,12 @@ if (projectReview?.showModal) {
       activeSlide = slide;
       activeVideo = slide.querySelector("video");
       if (activeVideo) activeVideo.currentTime = 0;
+      imageTimeLeft = imageDuration;
+      progress.value = 0;
 
-      const total = gallery.childElementCount;
-      count.textContent = `${hasVideos ? "สื่อ" : "ภาพ"} ${index + 1} / ${total}`;
+      count.textContent = `${hasVideos ? "สื่อ" : "ภาพ"} ${index + 1} / ${slideCount}`;
       previous.setAttribute("aria-disabled", String(index === 0));
-      next.setAttribute("aria-disabled", String(index === total - 1));
+      next.setAttribute("aria-disabled", String(index === slideCount - 1));
     }
 
     playSlide();
@@ -251,7 +421,7 @@ if (projectReview?.showModal) {
   };
 
   gallery.addEventListener("scroll", () => {
-    if (!projectReview.open) return;
+    if (!projectReview.open || slideFrame !== undefined) return;
 
     pauseSlide();
     window.clearTimeout(settleTimer);
@@ -288,6 +458,9 @@ if (projectReview?.showModal) {
   projectReview.addEventListener("close", () => {
     galleryObserver?.disconnect();
     pauseSlide();
+    window.cancelAnimationFrame(slideFrame);
+    slideFrame = undefined;
+    gallery.classList.remove("is-sliding");
     window.clearTimeout(settleTimer);
     settleTimer = undefined;
     activeSlide = undefined;
@@ -340,7 +513,17 @@ if (projectReview?.showModal) {
         });
       });
       gallery.setAttribute("aria-label", hasVideos ? "ภาพและวิดีโอประกอบผลงาน" : "ภาพประกอบผลงาน");
-      controls.hidden = gallery.childElementCount < 2;
+      slideCount = gallery.childElementCount;
+      controls.hidden = slideCount < 2;
+      if (!controls.hidden) {
+        // Scroll the last slide left into an identical cover before resetting the scroll position.
+        const loopCover = cover.cloneNode(true);
+        loopCover.classList.add("project-review-loop-cover");
+        loopCover.inert = true;
+        loopCover.setAttribute("aria-hidden", "true");
+        gallery.append(loopCover);
+      }
+      progress.hidden = controls.hidden;
       gallery.tabIndex = controls.hidden ? -1 : 0;
       liveLink.hidden = !projectLink;
       if (projectLink) liveLink.href = projectLink.href;

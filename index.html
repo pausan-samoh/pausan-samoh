@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=waves-and-reviews" />
+  <link rel="stylesheet" href="styles.css?v=portrait-badge" />
 </head>
 
 <body>
@@ -126,22 +126,30 @@
           </div>
         </div>
 
-        <div class="hero-visual reveal" data-delay="1">
-          <div class="portrait-frame">
-            <img src="assets/fauzan-samoh.jpg" alt="ภาพโปรไฟล์ของ Fauzan Samoh" width="720" height="900"
-              fetchpriority="high" />
-          </div>
-          <div class="portrait-caption">
-            <div>
-              <p class="caption-4">ชื่อ</p>
-              <p class="title-3">Fauzan Samoh</p>
+        <div class="hero-visual reveal" data-delay="1" data-portrait-hanger>
+          <span class="portrait-cord" data-portrait-cord aria-hidden="true"></span>
+          <div class="portrait-badge" data-portrait-badge>
+            <span class="portrait-index caption-3">PORTFOLIO 2026</span>
+            <button class="portrait-handle" type="button" data-portrait-handle
+              aria-label="ลากหรือกดเพื่อแกว่งการ์ดโปรไฟล์" hidden>
+              <span class="portrait-eyelet" aria-hidden="true"></span>
+              <span class="portrait-drag-label caption-4" aria-hidden="true">ลากการ์ด</span>
+            </button>
+            <div class="portrait-frame">
+              <img src="assets/fauzan-portrait-cutout.png" alt="ภาพโปรไฟล์ของ Fauzan Samoh" width="1004" height="1566"
+                fetchpriority="high" draggable="false" />
             </div>
-            <div>
-              <p class="caption-4">ความสนใจ</p>
-              <p class="title-3">Full Stack</p>
+            <div class="portrait-caption">
+              <div>
+                <p class="caption-4">ชื่อ</p>
+                <p class="title-3">Fauzan Samoh</p>
+              </div>
+              <div>
+                <p class="caption-4">ความสนใจ</p>
+                <p class="title-3">Full Stack</p>
+              </div>
             </div>
           </div>
-          <span class="portrait-index caption-3">PORTFOLIO 2026</span>
         </div>
 
         <a class="scroll-cue caption-3" href="#about">
@@ -218,6 +226,16 @@
     </section>
 
     <section class="work section" id="work" aria-labelledby="work-title">
+      <svg class="section-curve" viewBox="0 0 1440 128" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="section-curve-wash" d="M0 0H1440V112C1260 120 1120 98 940 104S655 129 491 103 226 17 0 46Z" />
+          <path id="section-curve-canvas" d="M0 0H1440V101C1260 109 1120 88 940 94S655 113 491 87 226 1 0 30Z" />
+          <path id="section-curve-line" pathLength="1" d="M0 30C226 1 327 61 491 87S760 100 940 94 1260 109 1440 101" />
+        </defs>
+        <use class="section-curve-wash" href="#section-curve-wash" />
+        <use class="section-curve-canvas" href="#section-curve-canvas" />
+        <use class="section-curve-line" href="#section-curve-line" />
+      </svg>
       <div class="shell">
         <div class="section-intro reveal-group">
           <p class="section-kicker caption-3">02 · Selected work</p>
@@ -528,7 +546,11 @@
         </header>
         <p class="body-3 project-review-summary" data-review-summary></p>
         <p class="body-3 project-review-description" data-review-description></p>
-        <div class="project-review-gallery" data-review-gallery tabindex="0" role="region" aria-label="ภาพประกอบผลงาน"></div>
+        <div class="project-review-media">
+          <div class="project-review-gallery" data-review-gallery tabindex="0" role="region" aria-label="ภาพประกอบผลงาน"></div>
+          <progress class="project-review-progress" data-review-progress value="0" max="1"
+            aria-label="เวลาที่ผ่านไปก่อนเปลี่ยนสื่อ" hidden></progress>
+        </div>
         <div data-review-controls hidden>
           <div class="project-review-controls">
             <button class="project-review-button button-sm" type="button" data-review-prev>ก่อนหน้า</button>
@@ -541,40 +563,47 @@
       </div>
     </dialog>
 
-    <section class="process shell section" id="process" aria-labelledby="process-title">
-      <div class="section-intro reveal-group">
-        <p class="section-kicker caption-3">03 · วิธีทำงาน</p>
-        <h2 class="heading-2" id="process-title">จากโจทย์ที่ยังไม่ชัด<br />สู่สิ่งที่ทีมตรวจได้</h2>
-        <p class="body-3">แบ่งการทำงานเป็นสามช่วงเพื่อให้ทีมติดตาม ตรวจสอบ และปรับทิศทางได้ตั้งแต่ต้น</p>
-      </div>
+    <section class="process section" id="process" aria-labelledby="process-title">
+      <svg class="section-curve" viewBox="0 0 1440 128" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <use class="section-curve-wash" href="#section-curve-wash" />
+        <use class="section-curve-canvas" href="#section-curve-canvas" />
+        <use class="section-curve-line" href="#section-curve-line" />
+      </svg>
+      <div class="shell">
+        <div class="section-intro reveal-group">
+          <p class="section-kicker caption-3">03 · วิธีทำงาน</p>
+          <h2 class="heading-2" id="process-title">จากโจทย์ที่ยังไม่ชัด<br />สู่สิ่งที่ทีมตรวจได้</h2>
+          <p class="body-3">แบ่งการทำงานเป็นสามช่วงเพื่อให้ทีมติดตาม ตรวจสอบ และปรับทิศทางได้ตั้งแต่ต้น</p>
+        </div>
 
-      <ol class="process-list">
-        <li class="reveal">
-          <span class="process-number caption-3">01</span>
-          <div>
-            <h3 class="heading-5">ทำความเข้าใจ</h3>
-            <p class="body-6">ถามถึงผู้ใช้ เป้าหมาย และข้อจำกัด แล้วสรุปขอบเขตที่ทุกคนเข้าใจตรงกันก่อนเริ่มงาน</p>
-          </div>
-          <span class="process-label caption-4">Discover</span>
-        </li>
-        <li class="reveal" data-delay="1">
-          <span class="process-number caption-3">02</span>
-          <div>
-            <h3 class="heading-5">ลงมือและทดสอบ</h3>
-            <p class="body-6">แบ่งระบบเป็นส่วนที่จัดการได้ สร้างทีละช่วง และตรวจการใช้งานจริงทั้งบนคอมพิวเตอร์และมือถือ
-            </p>
-          </div>
-          <span class="process-label caption-4">Build</span>
-        </li>
-        <li class="reveal" data-delay="2">
-          <span class="process-number caption-3">03</span>
-          <div>
-            <h3 class="heading-5">ส่งมอบและเรียนรู้</h3>
-            <p class="body-6">อธิบายสิ่งที่ทำ บันทึกประเด็นสำคัญ และนำ feedback กลับไปปรับเพื่อให้งานรอบถัดไปดีขึ้น</p>
-          </div>
-          <span class="process-label caption-4">Improve</span>
-        </li>
-      </ol>
+        <ol class="process-list">
+          <li class="reveal">
+            <span class="process-number caption-3">01</span>
+            <div>
+              <h3 class="heading-5">ทำความเข้าใจ</h3>
+              <p class="body-6">ถามถึงผู้ใช้ เป้าหมาย และข้อจำกัด แล้วสรุปขอบเขตที่ทุกคนเข้าใจตรงกันก่อนเริ่มงาน</p>
+            </div>
+            <span class="process-label caption-4">Discover</span>
+          </li>
+          <li class="reveal" data-delay="1">
+            <span class="process-number caption-3">02</span>
+            <div>
+              <h3 class="heading-5">ลงมือและทดสอบ</h3>
+              <p class="body-6">แบ่งระบบเป็นส่วนที่จัดการได้ สร้างทีละช่วง และตรวจการใช้งานจริงทั้งบนคอมพิวเตอร์และมือถือ
+              </p>
+            </div>
+            <span class="process-label caption-4">Build</span>
+          </li>
+          <li class="reveal" data-delay="2">
+            <span class="process-number caption-3">03</span>
+            <div>
+              <h3 class="heading-5">ส่งมอบและเรียนรู้</h3>
+              <p class="body-6">อธิบายสิ่งที่ทำ บันทึกประเด็นสำคัญ และนำ feedback กลับไปปรับเพื่อให้งานรอบถัดไปดีขึ้น</p>
+            </div>
+            <span class="process-label caption-4">Improve</span>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <section class="journey shell section" aria-labelledby="journey-title">
@@ -684,7 +713,7 @@
     <p class="footer-copy caption-5">© <span data-current-year></span> Fauzan Samoh. สงวนลิขสิทธิ์</p>
   </footer>
 
-    <script src="script.js?v=waves-and-reviews"></script>
+    <script src="script.js?v=portrait-badge"></script>
 </body>
 
 </html>
