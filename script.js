@@ -45,20 +45,14 @@ const playIntro = async () => {
   body.classList.add("intro-running");
   setIntroMetrics();
   window.addEventListener("resize", setIntroMetrics, { passive: true });
-  const pageReady =
-    document.readyState === "complete"
-      ? Promise.resolve()
-      : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
 
   try {
-    await Promise.race([
-      Promise.all([pageReady, document.fonts?.ready, introImage.decode()]),
-      wait(2500),
-    ]);
+    await Promise.race([introImage.decode(), wait(2500)]);
   } catch {
     await wait(200);
   }
 
+  if (introStopped) return;
   intro.classList.add("ready");
   await wait(700);
   if (introStopped) return;
@@ -81,6 +75,7 @@ const setMenu = (isOpen) => {
   menuToggle?.setAttribute("aria-label", isOpen ? "ปิดเมนู" : "เปิดเมนู");
   mobileMenu?.setAttribute("aria-hidden", String(!isOpen));
   mobileMenu?.classList.toggle("open", isOpen);
+  if (mobileMenu) mobileMenu.inert = !isOpen;
   body.classList.toggle("menu-open", isOpen);
 };
 
@@ -100,71 +95,195 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+window.matchMedia("(min-width: 961px)").addEventListener("change", (event) => {
+  if (event.matches) setMenu(false);
+});
+
+const navContact = header?.querySelector("[data-nav-contact]");
+const navContactStatus = header?.querySelector("[data-nav-contact-status]");
+if (navContact && navigator.clipboard?.writeText) {
+  let feedbackTimer;
+  navContact.dataset.copyReady = "";
+  navContact.addEventListener("click", async (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    try {
+      const email = decodeURIComponent(navContact.pathname);
+      await navigator.clipboard.writeText(email);
+      navContact.classList.add("is-copied");
+      navContactStatus.textContent = "คัดลอกอีเมลแล้ว";
+      window.clearTimeout(feedbackTimer);
+      feedbackTimer = window.setTimeout(() => {
+        navContact.classList.remove("is-copied");
+        navContactStatus.textContent = "";
+      }, 2100);
+    } catch {
+      window.location.href = navContact.href;
+    }
+  });
+}
+
 const updateHeader = () => header?.classList.toggle("scrolled", window.scrollY > 24);
 updateHeader();
 window.addEventListener("scroll", updateHeader, { passive: true });
 
 const portraitHanger = document.querySelector("[data-portrait-hanger]");
-if (portraitHanger) {
+if (portraitHanger && header) {
   const badge = portraitHanger.querySelector("[data-portrait-badge]");
-  const cord = portraitHanger.querySelector("[data-portrait-cord]");
   const handle = portraitHanger.querySelector("[data-portrait-handle]");
-  const stage = portraitHanger.closest(".hero-stage");
+  const anchor = header.querySelector("[data-portrait-anchor]");
+  const desktopBadge = window.matchMedia("(min-width: 961px) and (hover: hover) and (pointer: fine)");
   const reduceBadgeMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-  let position = { x: 0, y: 0 };
+  const attach = { x: 0, y: 0 };
+  const position = { x: 0, y: 0 };
+  let strapLength = 1;
+  let pivot = { x: 0, y: 0 };
   let drag;
   let swingFrame;
+  let layoutFrame;
+  let idleFrame;
+  let badgeInView = false;
 
-  portraitHanger.dataset.draggable = "";
-  handle.hidden = false;
-
-  const positionBadge = (x, y, strapLength) => {
-    position = { x, y };
-    const drop = strapLength + y;
-    portraitHanger.style.setProperty("--badge-x", `${x}px`);
-    portraitHanger.style.setProperty("--badge-y", `${y}px`);
-    portraitHanger.style.setProperty("--badge-angle", `${clamp(-x * 0.14, -17, 17)}deg`);
-    portraitHanger.style.setProperty("--cord-angle", `${-Math.atan2(x, drop)}rad`);
-    portraitHanger.style.setProperty("--cord-stretch", Math.hypot(x, drop) / strapLength);
+  const paintBadge = (x, y, angle) => {
+    const dx = attach.x + x - pivot.x;
+    const dy = attach.y + y - pivot.y;
+    position.x = x;
+    position.y = y;
+    portraitHanger.style.setProperty("--badge-x", x + "px");
+    portraitHanger.style.setProperty("--badge-y", y + "px");
+    portraitHanger.style.setProperty("--badge-angle", angle + "rad");
+    portraitHanger.style.setProperty("--cord-left", pivot.x + "px");
+    portraitHanger.style.setProperty("--cord-top", pivot.y + "px");
+    portraitHanger.style.setProperty("--cord-angle", -Math.atan2(dx, dy) + "rad");
+    portraitHanger.style.setProperty("--cord-stretch", Math.hypot(dx, dy) / strapLength);
+    const cordVisible = dy > 8 || portraitHanger.matches(".is-dragging, .is-swinging");
+    portraitHanger.toggleAttribute("data-cord-visible", cordVisible);
+    header.classList.toggle("is-hanging", cordVisible);
   };
 
-  const settleBadge = (x, y, strapLength) => {
-    window.cancelAnimationFrame(swingFrame);
-    if (reduceBadgeMotion.matches || (x === 0 && y === 0)) {
-      positionBadge(0, 0, strapLength);
-      return;
-    }
+  const badgeTilt = (x, y) => clamp(-Math.atan2(x, Math.max(attach.y - pivot.y + y, 32)) * 0.55, -0.58, 0.58);
 
-    const start = performance.now();
+  const stopIdleSway = () => {
+    window.cancelAnimationFrame(idleFrame);
+    idleFrame = undefined;
+  };
+
+  const startIdleSway = () => {
+    if (!badgeInView || drag || swingFrame !== undefined || idleFrame !== undefined) return;
+
+    const started = performance.now();
+    const sway = (now) => {
+      const elapsed = now - started;
+      const reduced = reduceBadgeMotion.matches;
+      const cycle = reduced ? 8400 : 6400;
+      const amplitude = reduced ? 8 : 16;
+      const easeIn = Math.min(elapsed / 1100, 1);
+      const x = amplitude * Math.sin(elapsed * 2 * Math.PI / cycle) * easeIn;
+      const y = -(x * x) / (2 * Math.max(attach.y - pivot.y, 32));
+      paintBadge(x, y, badgeTilt(x, y));
+      idleFrame = window.requestAnimationFrame(sway);
+    };
+    idleFrame = window.requestAnimationFrame(sway);
+  };
+
+  const measureCord = () => {
+    layoutFrame = undefined;
+    if (!desktopBadge.matches) return;
+
+    const bounds = portraitHanger.getBoundingClientRect();
+    const styles = getComputedStyle(portraitHanger);
+    const headerBounds = header.getBoundingClientRect();
+    attach.x = bounds.width * Number.parseFloat(styles.getPropertyValue("--strap-attach-x")) / 100;
+    attach.y = Number.parseFloat(styles.getPropertyValue("--strap-attach-y"));
+    strapLength = Number.parseFloat(styles.getPropertyValue("--strap-length"));
+    pivot = {
+      x: headerBounds.right - Number.parseFloat(getComputedStyle(anchor).right) - bounds.left,
+      y: headerBounds.bottom + 6 - bounds.top,
+    };
+    paintBadge(position.x, position.y, badgeTilt(position.x, position.y));
+    badgeInView = bounds.bottom > headerBounds.bottom && bounds.top < window.innerHeight;
+    if (badgeInView) {
+      startIdleSway();
+    } else if (idleFrame !== undefined) {
+      stopIdleSway();
+      paintBadge(0, 0, 0);
+    }
+  };
+
+  const queueMeasure = () => {
+    if (layoutFrame === undefined && desktopBadge.matches) {
+      layoutFrame = window.requestAnimationFrame(measureCord);
+    }
+  };
+
+  const settleBadge = (velocityX, velocityY) => {
+    stopIdleSway();
+    window.cancelAnimationFrame(swingFrame);
+    const restX = attach.x - pivot.x;
+    const restY = attach.y - pivot.y;
+    const length = Math.max(Math.hypot(restX, restY), 32);
+    const restAngle = Math.atan2(restX, restY);
+    const reach = Math.max(Math.hypot(restX + position.x, restY + position.y), 16);
+    let angle = Math.atan2(restX + position.x, restY + position.y);
+    angle = restAngle + Math.atan2(Math.sin(angle - restAngle), Math.cos(angle - restAngle));
+    let extension = reach - length;
+    let angularVelocity = clamp((velocityX * Math.cos(angle) - velocityY * Math.sin(angle)) / reach, -5, 5);
+    let radialVelocity = velocityX * Math.sin(angle) + velocityY * Math.cos(angle);
+    const started = performance.now();
+    let previousTime = started;
+    portraitHanger.classList.add("is-swinging");
+
     const swing = (now) => {
-      const elapsed = (now - start) / 1000;
-      if (elapsed >= 1.1) {
-        positionBadge(0, 0, strapLength);
+      if (!desktopBadge.matches) return;
+
+      // Resolve gravity along the arc, and tension along the elastic cord.
+      const delta = Math.min((now - previousTime) / 1000, 0.032);
+      previousTime = now;
+      const steps = 4;
+      const step = delta / steps;
+      const damping = reduceBadgeMotion.matches ? 3.8 : 2.6;
+      for (let i = 0; i < steps; i += 1) {
+        angularVelocity += (-10000 / length * Math.sin(angle - restAngle) - damping * angularVelocity) * step;
+        radialVelocity += (-125 * extension - 13 * radialVelocity) * step;
+        angle += angularVelocity * step;
+        extension += radialVelocity * step;
+      }
+
+      const settled = Math.abs(angle - restAngle) < 0.004 && Math.abs(angularVelocity) < 0.025
+        && Math.abs(extension) < 0.5 && Math.abs(radialVelocity) < 3;
+      if (settled || now - started > 5500) {
+        swingFrame = undefined;
+        portraitHanger.classList.remove("is-swinging");
+        paintBadge(0, 0, 0);
+        startIdleSway();
         return;
       }
 
-      const falloff = Math.exp(-4.5 * elapsed);
-      positionBadge(x * falloff * Math.cos(12 * elapsed), y * falloff * Math.cos(15 * elapsed), strapLength);
+      const radius = Math.max(length + extension, 10);
+      const x = radius * Math.sin(angle) - restX;
+      const y = radius * Math.cos(angle) - restY;
+      paintBadge(x, y, badgeTilt(x, y));
       swingFrame = window.requestAnimationFrame(swing);
     };
     swingFrame = window.requestAnimationFrame(swing);
   };
 
   badge.addEventListener("pointerdown", (event) => {
-    if (drag || !event.isPrimary || event.button !== 0) return;
+    if (!desktopBadge.matches || drag || event.pointerType !== "mouse" || !event.isPrimary || event.button !== 0) return;
 
+    stopIdleSway();
     window.cancelAnimationFrame(swingFrame);
-    const bounds = portraitHanger.getBoundingClientRect();
-    const stageBounds = stage.getBoundingClientRect();
-    const reach = bounds.width * 0.45;
+    swingFrame = undefined;
+    portraitHanger.classList.remove("is-swinging");
     drag = {
       id: event.pointerId,
       pointerX: event.clientX - position.x,
       pointerY: event.clientY - position.y,
-      left: -clamp(bounds.left - stageBounds.left - 8, 0, reach),
-      right: clamp(stageBounds.right - bounds.right - 8, 0, reach),
-      strapLength: cord.offsetHeight,
+      velocityX: 0,
+      velocityY: 0,
+      time: event.timeStamp,
     };
     event.target.setPointerCapture(event.pointerId);
     portraitHanger.classList.add("is-dragging");
@@ -173,18 +292,23 @@ if (portraitHanger) {
   badge.addEventListener("pointermove", (event) => {
     if (drag?.id !== event.pointerId) return;
 
-    const x = clamp(event.clientX - drag.pointerX, drag.left, drag.right);
-    const y = clamp(event.clientY - drag.pointerY, -36, 52);
-    positionBadge(x, y, drag.strapLength);
+    const x = clamp(event.clientX, 0, document.documentElement.clientWidth) - drag.pointerX;
+    const y = clamp(event.clientY, 0, window.innerHeight) - drag.pointerY;
+    const elapsed = Math.max((event.timeStamp - drag.time) / 1000, 0.008);
+    drag.velocityX = drag.velocityX * 0.45 + clamp((x - position.x) / elapsed, -850, 850) * 0.55;
+    drag.velocityY = drag.velocityY * 0.45 + clamp((y - position.y) / elapsed, -600, 600) * 0.55;
+    drag.time = event.timeStamp;
+    paintBadge(x, y, badgeTilt(x, y));
   });
 
   const releaseBadge = (event) => {
     if (drag?.id !== event.pointerId) return;
 
-    const { strapLength } = drag;
+    const moving = event.type === "pointerup" && event.timeStamp - drag.time < 85;
+    const { velocityX, velocityY } = drag;
     drag = undefined;
+    settleBadge(moving ? velocityX : 0, moving ? velocityY : 0);
     portraitHanger.classList.remove("is-dragging");
-    settleBadge(position.x, position.y, strapLength);
   };
 
   badge.addEventListener("pointerup", releaseBadge);
@@ -192,8 +316,39 @@ if (portraitHanger) {
   badge.addEventListener("lostpointercapture", releaseBadge);
 
   handle.addEventListener("click", (event) => {
-    if (!event.detail) settleBadge(-22, 4, cord.offsetHeight);
+    if (desktopBadge.matches && !event.detail) settleBadge(-250, 0);
   });
+
+  const configureBadge = () => {
+    const enabled = desktopBadge.matches;
+    portraitHanger.toggleAttribute("data-draggable", enabled);
+    handle.hidden = !enabled;
+    if (enabled) {
+      queueMeasure();
+      return;
+    }
+
+    window.cancelAnimationFrame(swingFrame);
+    swingFrame = undefined;
+    stopIdleSway();
+    badgeInView = false;
+    drag = undefined;
+    portraitHanger.classList.remove("is-dragging", "is-swinging");
+    paintBadge(0, 0, 0);
+    portraitHanger.removeAttribute("data-cord-visible");
+    header.classList.remove("is-hanging");
+  };
+
+  desktopBadge.addEventListener("change", configureBadge);
+  window.addEventListener("scroll", queueMeasure, { passive: true });
+  window.addEventListener("resize", queueMeasure, { passive: true });
+  header.addEventListener("animationend", queueMeasure);
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(queueMeasure);
+    observer.observe(portraitHanger);
+    observer.observe(header);
+  }
+  configureBadge();
 }
 
 const desktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -229,29 +384,128 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach((item) => item.classList.add("visible"));
 }
 
-const navLinks = [...document.querySelectorAll(".desktop-nav a")];
-const sections = navLinks
+const navLinks = document.querySelectorAll(".desktop-nav a, .mobile-menu nav a");
+const desktopNav = document.querySelector(".desktop-nav");
+const desktopLinks = [...(desktopNav?.querySelectorAll("a") ?? [])];
+const navSections = desktopLinks
   .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean);
+  .filter(Boolean)
+  .reverse();
 
-if ("IntersectionObserver" in window) {
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      const current = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!current) return;
+let navDrag;
 
-      navLinks.forEach((link) => {
-        const isCurrent = link.getAttribute("href") === `#${current.target.id}`;
-        link.classList.toggle("active", isCurrent);
-        if (isCurrent) link.setAttribute("aria-current", "page");
-        else link.removeAttribute("aria-current");
-      });
-    },
-    { rootMargin: "-28% 0px -58%", threshold: [0.08, 0.25, 0.5] }
-  );
-  sections.forEach((section) => sectionObserver.observe(section));
+const syncNavIndicator = (link = desktopNav?.querySelector('[aria-current="location"]')) => {
+  if (!link?.offsetWidth || navDrag?.active) return;
+
+  desktopNav.style.setProperty("--nav-indicator-x", `${link.offsetLeft}px`);
+  desktopNav.style.setProperty("--nav-indicator-width", `${link.offsetWidth}px`);
+  desktopNav.classList.add("has-indicator");
+};
+
+if (navSections.length) {
+  let activeSection;
+  let navFrame;
+
+  const updateActiveSection = () => {
+    navFrame = undefined;
+    const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const current = navSections.find((section) => section.getBoundingClientRect().top <= scrollPadding + 24)
+      ?? navSections[navSections.length - 1];
+    if (current === activeSection) return;
+
+    activeSection = current;
+    navLinks.forEach((link) => {
+      if (link.hash === `#${current.id}`) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    syncNavIndicator();
+  };
+
+  const queueActiveSection = () => {
+    if (navFrame === undefined) navFrame = window.requestAnimationFrame(updateActiveSection);
+  };
+
+  queueActiveSection();
+  window.addEventListener("scroll", queueActiveSection, { passive: true });
+  window.addEventListener("resize", queueActiveSection);
+  window.addEventListener("pageshow", queueActiveSection);
+}
+
+if (desktopLinks.length) {
+  desktopNav.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "mouse" || event.button !== 0 || navDrag) return;
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+
+    const current = event.target.closest('a[aria-current="location"]');
+    if (!current) return;
+
+    const bounds = desktopNav.getBoundingClientRect();
+    const scale = bounds.width / desktopNav.offsetWidth;
+    const width = current.offsetWidth;
+    const start = (event.clientX - bounds.left) / scale;
+    const grip = Math.min(Math.max(start - current.offsetLeft, 0), width);
+    navDrag = { id: event.pointerId, startX: event.clientX, startY: event.clientY, grip, width };
+  });
+
+  window.addEventListener("pointermove", (event) => {
+    if (event.pointerId !== navDrag?.id) return;
+
+    if (!navDrag.active) {
+      const distance = Math.hypot(event.clientX - navDrag.startX, event.clientY - navDrag.startY);
+      if (distance < 6) return;
+
+      navDrag.active = true;
+      desktopNav.setPointerCapture(event.pointerId);
+      desktopNav.classList.add("is-dragging");
+    }
+
+    const bounds = desktopNav.getBoundingClientRect();
+    const navWidth = desktopNav.offsetWidth;
+    const pointerX = (event.clientX - bounds.left) * navWidth / bounds.width;
+    const x = Math.min(Math.max(pointerX - navDrag.grip, 0), navWidth - navDrag.width);
+    navDrag.x = x;
+    desktopNav.style.setProperty("--nav-indicator-x", `${x}px`);
+  });
+
+  const finishNavDrag = (event) => {
+    if (event.pointerId !== navDrag?.id) return;
+
+    let target;
+    if (navDrag.active && event.type === "pointerup") {
+      const linkUnderPointer = document.elementFromPoint(event.clientX, event.clientY)?.closest("a");
+      if (desktopLinks.includes(linkUnderPointer)) {
+        target = linkUnderPointer;
+      } else {
+        const indicatorCenter = navDrag.x + navDrag.width / 2;
+        let nearestDistance = Infinity;
+        for (const link of desktopLinks) {
+          if (!link.offsetWidth) continue;
+
+          const distance = Math.abs(link.offsetLeft + link.offsetWidth / 2 - indicatorCenter);
+          if (distance < nearestDistance) {
+            target = link;
+            nearestDistance = distance;
+          }
+        }
+      }
+    }
+
+    navDrag = undefined;
+    desktopNav.classList.remove("is-dragging");
+
+    syncNavIndicator(target);
+    target?.click();
+  };
+
+  window.addEventListener("pointerup", finishNavDrag);
+  window.addEventListener("pointercancel", finishNavDrag);
+  desktopNav.addEventListener("lostpointercapture", finishNavDrag);
+  desktopNav.addEventListener("dragstart", (event) => event.preventDefault());
+
+  if ("ResizeObserver" in window) {
+    const navResizeObserver = new ResizeObserver(() => syncNavIndicator());
+    desktopLinks.forEach((link) => navResizeObserver.observe(link));
+  }
 }
 
 const projectReview = document.querySelector("#project-review");
@@ -269,6 +523,8 @@ if (projectReview?.showModal) {
   const reviewCategory = projectReview.querySelector("[data-review-category]");
   const reviewSummary = projectReview.querySelector("[data-review-summary]");
   const reviewDescription = projectReview.querySelector("[data-review-description]");
+  const desktopPreview = window.matchMedia("(min-width: 721px) and (hover: hover) and (pointer: fine)");
+  let closePreview;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const imageDuration = 5000;
   let trigger;
@@ -494,10 +750,42 @@ if (projectReview?.showModal) {
     card.querySelector(".project-status")?.remove();
     card.removeAttribute("tabindex");
     card.classList.add("project-card--review");
+    preview.hidden = true;
     preview.inert = true;
     preview.setAttribute("aria-hidden", "true");
 
+    const hidePreview = () => {
+      preview.hidden = true;
+      if (closePreview === hidePreview) closePreview = undefined;
+    };
+
+    const showPreview = () => {
+      if (!desktopPreview.matches || projectReview.open || closePreview === hidePreview) return;
+
+      closePreview?.();
+      closePreview = hidePreview;
+      preview.hidden = false;
+      const cardBounds = card.getBoundingClientRect();
+      const spaceAbove = cardBounds.top - (header?.getBoundingClientRect().bottom ?? 0);
+      const spaceBelow = window.innerHeight - cardBounds.bottom;
+      preview.classList.toggle("is-preview-below", spaceAbove < preview.offsetHeight + 12 && spaceBelow > spaceAbove);
+    };
+
+    card.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") showPreview();
+    });
+    card.addEventListener("pointerleave", () => {
+      if (!card.querySelector(":focus-visible")) hidePreview();
+    });
+    card.addEventListener("focusin", (event) => {
+      if (event.target.matches(":focus-visible")) showPreview();
+    });
+    card.addEventListener("focusout", (event) => {
+      if (!card.contains(event.relatedTarget) && !card.matches(":hover")) hidePreview();
+    });
+
     button.addEventListener("click", () => {
+      closePreview?.();
       reviewTitle.textContent = title;
       reviewCategory.textContent = category;
       reviewSummary.textContent = summary;
@@ -538,6 +826,11 @@ if (projectReview?.showModal) {
       updateGallery();
       galleryObserver?.observe(gallery);
     });
+  });
+
+  desktopPreview.addEventListener("change", () => closePreview?.());
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closePreview?.();
   });
 }
 

@@ -18,14 +18,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=portrait-badge" />
+  <link rel="stylesheet" href="styles.css?v=glass-card-cursor" />
 </head>
 
 <body>
   <div class="intro" data-intro>
     <div class="intro-curtain"></div>
     <div class="intro-orb" data-intro-orb>
-      <img src="assets/fauzan-samoh.jpg" alt="" width="720" height="900" data-intro-image />
+      <img src="assets/fauzan-samoh.jpg" alt="" width="720" height="900" fetchpriority="high" data-intro-image />
     </div>
     <p class="intro-status caption-3" data-intro-status>
       <span aria-hidden="true"></span>
@@ -49,15 +49,20 @@
     </a>
 
     <nav class="desktop-nav" aria-label="เมนูหลัก">
-      <a class="title-4 active" href="#about" aria-current="page">เกี่ยวกับ</a>
+      <a class="title-4" href="#about" aria-current="location">เกี่ยวกับ</a>
       <a class="title-4" href="#work">ผลงาน</a>
       <a class="title-4" href="#process">วิธีทำงาน</a>
       <a class="title-4" href="#faq">คำถาม</a>
     </nav>
 
-    <a class="header-cta button-sm" href="mailto:fauzan.samoh@gmail.com?subject=พูดคุยเรื่องสหกิจศึกษา">
-      เริ่มคุยกัน
+    <a class="header-cta button-sm" data-nav-contact aria-label="เริ่มคุยกัน"
+      href="mailto:fauzan.samoh@gmail.com?subject=พูดคุยเรื่องสหกิจศึกษา">
+      <span class="header-cta-label">เริ่มคุยกัน</span>
+      <span class="header-cta-hover" aria-hidden="true">คัดลอกอีเมล</span>
+      <span class="header-cta-copied" aria-hidden="true">✓ คัดลอกแล้ว</span>
     </a>
+    <span class="nav-contact-status" data-nav-contact-status role="status"></span>
+    <span class="header-hook" data-portrait-anchor aria-hidden="true"></span>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="เปิดเมนู">
       <span></span>
@@ -65,7 +70,7 @@
     </button>
   </header>
 
-  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
     <nav aria-label="เมนูมือถือ">
       <a class="heading-4" href="#about"><span>01</span>เกี่ยวกับ</a>
       <a class="heading-4" href="#work"><span>02</span>ผลงาน</a>
@@ -129,15 +134,14 @@
         <div class="hero-visual reveal" data-delay="1" data-portrait-hanger>
           <span class="portrait-cord" data-portrait-cord aria-hidden="true"></span>
           <div class="portrait-badge" data-portrait-badge>
-            <span class="portrait-index caption-3">PORTFOLIO 2026</span>
             <button class="portrait-handle" type="button" data-portrait-handle
               aria-label="ลากหรือกดเพื่อแกว่งการ์ดโปรไฟล์" hidden>
               <span class="portrait-eyelet" aria-hidden="true"></span>
               <span class="portrait-drag-label caption-4" aria-hidden="true">ลากการ์ด</span>
             </button>
             <div class="portrait-frame">
-              <img src="assets/fauzan-portrait-cutout.png" alt="ภาพโปรไฟล์ของ Fauzan Samoh" width="1004" height="1566"
-                fetchpriority="high" draggable="false" />
+              <img src="assets/Pic_Resume.webp" alt="ภาพโปรไฟล์ของ Fauzan Samoh" width="960" height="1163" data-portrait-image
+                decoding="async" draggable="false" />
             </div>
             <div class="portrait-caption">
               <div>
@@ -148,6 +152,7 @@
                 <p class="caption-4">ความสนใจ</p>
                 <p class="title-3">Full Stack</p>
               </div>
+              <span class="portrait-index caption-3">PORTFOLIO 2026</span>
             </div>
           </div>
         </div>
@@ -166,7 +171,7 @@
           <span class="caption-2">GPA จาก 4.00</span>
         </div>
         <div>
-          <strong class="heading-4">9</strong>
+          <strong class="heading-4">10</strong>
           <span class="caption-2">โปรเจกต์คัดสรร</span>
         </div>
         <div>
@@ -263,7 +268,7 @@
                 <p class="body-6">ออกแบบลำดับการใช้งานและการจัดการข้อมูล เพื่อให้กระบวนการเลือกตั้งดำเนินไปอย่างเป็นขั้นตอน</p>
               </div>
               <figure class="project-hover-image">
-                <img src="assets/project-election.svg" alt="ภาพประกอบหน้าจอระบบเลือกตั้ง" width="800" height="500" />
+                <img src="assets/project-election.svg" alt="ภาพประกอบหน้าจอระบบเลือกตั้ง" width="800" height="500" loading="lazy" decoding="async" />
                 <figcaption class="caption-5">ภาพประกอบแนวหน้าจอ</figcaption>
               </figure>
             </div>
@@ -287,7 +292,7 @@
               </div>
               <figure class="project-hover-image">
                 <img src="assets/project-mock-election.svg" alt="ภาพประกอบเว็บซ้อมเลือกตั้งแบบสามขั้นตอน" width="800"
-                  height="500" />
+                  height="500" loading="lazy" decoding="async" />
                 <figcaption class="caption-5">ภาพประกอบแนวหน้าจอ</figcaption>
               </figure>
             </div>
@@ -311,7 +316,7 @@
               </div>
               <figure class="project-hover-image">
                 <img src="assets/project-freshy-award.svg" alt="ภาพประกอบเว็บไซต์กิจกรรม Freshy Award" width="800"
-                  height="500" />
+                  height="500" loading="lazy" decoding="async" />
                 <figcaption class="caption-5">ภาพประกอบแนวหน้าจอ</figcaption>
               </figure>
             </div>
@@ -334,7 +339,7 @@
                 <p class="body-6">นำข้อมูลกิจกรรมกีฬา กำหนดการ และรายละเอียดที่จำเป็นมาจัดเป็นหมวดหมู่เพื่อค้นหาได้สะดวก</p>
               </div>
               <figure class="project-hover-image">
-                <img src="assets/project-sports.svg" alt="ภาพประกอบเว็บไซต์กิจกรรมกีฬา" width="800" height="500" />
+                <img src="assets/project-sports.svg" alt="ภาพประกอบเว็บไซต์กิจกรรมกีฬา" width="800" height="500" loading="lazy" decoding="async" />
                 <figcaption class="caption-5">ภาพประกอบแนวหน้าจอ</figcaption>
               </figure>
             </div>
@@ -363,7 +368,7 @@
               </div>
               <figure class="project-hover-image">
                 <img src="assets/project-slge.svg" alt="ภาพประกอบแพลตฟอร์มศูนย์บริการ SLGE Services" width="800"
-                  height="500" />
+                  height="500" loading="lazy" decoding="async" />
                 <figcaption class="caption-5">ภาพประกอบแนวหน้าจอ</figcaption>
               </figure>
             </div>
@@ -386,51 +391,51 @@
                 <p class="body-6">หน้าแรกพาผู้ชมไปยังข้อมูลชมรม รายชื่อตัวละคร และหน้าตรวจสอบที่นั่ง ซึ่งแสดงตำแหน่งโซนเทียบกับเวทีพร้อมสถานะของแต่ละที่นั่ง</p>
               </div>
               <figure class="project-hover-image">
-                <img src="assets/joseph-home.png" alt="หน้าแรก Joseph: King of Dreams พร้อมเมนูข้อมูลชมรม นักแสดง และตรวจสอบที่นั่ง"
-                  width="1920" height="1080" loading="lazy" />
+                <img src="assets/joseph-home.webp" alt="หน้าแรก Joseph: King of Dreams พร้อมเมนูข้อมูลชมรม นักแสดง และตรวจสอบที่นั่ง"
+                  width="1920" height="1080" loading="lazy" decoding="async" />
                 <figcaption class="caption-5">หน้าแรกและเมนูหลักของเว็บไซต์</figcaption>
               </figure>
             </div>
             <template data-review-images>
               <figure>
                 <video muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1920" height="1080"
-                  poster="assets/joseph-home.png" aria-label="วิดีโอสาธิตเว็บไซต์ Joseph คลิปที่ 1">
+                  poster="assets/joseph-home.webp" aria-label="วิดีโอสาธิตเว็บไซต์ Joseph คลิปที่ 1">
                   <source src="assets/joseph-walkthrough.mp4" type="video/mp4" />
                   <a href="assets/joseph-walkthrough.mp4">เปิดไฟล์วิดีโอคลิปที่ 1</a>
                 </video>
                 <figcaption>วิดีโอสาธิตเว็บไซต์ Joseph คลิปที่ 1</figcaption>
               </figure>
               <figure>
-                <img src="assets/joseph-drama-club.png" alt="หน้าแนะนำชมรมละครเวทีภาษาอังกฤษของมหาวิทยาลัยวลัยลักษณ์"
-                  width="1920" height="1080" loading="lazy" />
+                <img src="assets/joseph-drama-club.webp" alt="หน้าแนะนำชมรมละครเวทีภาษาอังกฤษของมหาวิทยาลัยวลัยลักษณ์"
+                  width="1920" height="1080" loading="lazy" decoding="async" />
                 <figcaption>หน้า English Drama Club แนะนำชมรมและเล่าที่มาของกิจกรรมละครเวที</figcaption>
               </figure>
               <figure>
-                <img src="assets/joseph-characters.png" alt="การ์ดภาพถ่ายและชื่อของตัวละครในเรื่อง Joseph"
-                  width="1920" height="1080" loading="lazy" />
+                <img src="assets/joseph-characters.webp" alt="การ์ดภาพถ่ายและชื่อของตัวละครในเรื่อง Joseph"
+                  width="1920" height="1080" loading="lazy" decoding="async" />
                 <figcaption>หน้าตัวละครใช้ภาพถ่ายและชื่อภาษาไทยกับภาษาอังกฤษเพื่อแนะนำตัวละครหลัก</figcaption>
               </figure>
               <figure>
-                <img src="assets/joseph-seating-zones.png" alt="แผนผังโซนที่นั่งแสดงตำแหน่งโซน E และ F เทียบกับเวที"
-                  width="1920" height="1080" loading="lazy" />
+                <img src="assets/joseph-seating-zones.webp" alt="แผนผังโซนที่นั่งแสดงตำแหน่งโซน E และ F เทียบกับเวที"
+                  width="1920" height="1080" loading="lazy" decoding="async" />
                 <figcaption>ผังเลือกโซนแสดงตำแหน่งที่นั่งเทียบกับเวทีก่อนเปิดดูที่นั่งรายตัว</figcaption>
               </figure>
               <figure>
                 <video muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1920" height="1080"
-                  poster="assets/joseph-seat-availability.png" aria-label="วิดีโอสาธิตเว็บไซต์ Joseph คลิปที่ 2">
+                  poster="assets/joseph-seat-availability.webp" aria-label="วิดีโอสาธิตเว็บไซต์ Joseph คลิปที่ 2">
                   <source src="assets/joseph-seating-demo.mp4" type="video/mp4" />
                   <a href="assets/joseph-seating-demo.mp4">เปิดไฟล์วิดีโอคลิปที่ 2</a>
                 </video>
                 <figcaption>วิดีโอสาธิตเว็บไซต์ Joseph คลิปที่ 2</figcaption>
               </figure>
               <figure>
-                <img src="assets/joseph-seat-availability.png" alt="แผนผังที่นั่งโซน Standard 1 พร้อมคำอธิบายสถานะที่นั่ง"
-                  width="1920" height="1080" loading="lazy" />
+                <img src="assets/joseph-seat-availability.webp" alt="แผนผังที่นั่งโซน Standard 1 พร้อมคำอธิบายสถานะที่นั่ง"
+                  width="1920" height="1080" loading="lazy" decoding="async" />
                 <figcaption>ผังรายที่นั่งใน Standard Zone 1 แสดงเลขแถวและแยกสีตามสถานะที่นั่ง</figcaption>
               </figure>
               <figure>
-                <img src="assets/joseph-seat-data.png" alt="ตารางข้อมูลที่นั่งแสดงรหัส ประเภท โซน และสถานะ"
-                  width="1920" height="1080" loading="lazy" />
+                <img src="assets/joseph-seat-data.webp" alt="ตารางข้อมูลที่นั่งแสดงรหัส ประเภท โซน และสถานะ"
+                  width="1920" height="1080" loading="lazy" decoding="async" />
                 <figcaption>ตัวอย่างตารางจัดการข้อมูลที่นั่ง แยกตามรหัส ประเภท โซน และสถานะ</figcaption>
               </figure>
             </template>
@@ -462,7 +467,7 @@
               </div>
               <figure class="project-hover-image">
                 <img src="assets/project-fresh-start.svg" alt="ภาพประกอบเว็บคู่มือนักศึกษาใหม่ Fresh Start Event 2026"
-                  width="800" height="500" />
+                  width="800" height="500" loading="lazy" decoding="async" />
                 <figcaption class="caption-5">ภาพประกอบแนวหน้าจอ</figcaption>
               </figure>
             </div>
@@ -483,16 +488,16 @@
                 <p class="body-6">หน้าแรกแสดงยอดสุทธิ รายรับรวม และรายจ่ายรวมในช่วงเวลาที่เลือก พร้อมกราฟกระแสเงินและการแยกหมวดค่าใช้จ่าย เมื่ออยากตรวจรายละเอียดก็เลื่อนลงไปดูรายการล่าสุดได้จากหน้าเดียวกัน</p>
               </div>
               <figure class="project-hover-image">
-                <img src="assets/sum-sun-overview.png" alt="หน้าแรก Sum Sun แสดงยอดสุทธิ รายรับรวม และรายจ่ายรวม"
-                  width="1280" height="900" loading="lazy" />
+                <img src="assets/sum-sun-overview.webp" alt="หน้าแรก Sum Sun แสดงยอดสุทธิ รายรับรวม และรายจ่ายรวม"
+                  width="1280" height="900" loading="lazy" decoding="async" />
                 <figcaption class="caption-5">ภาพรวมการเงินและตัวเลือกช่วงเวลา</figcaption>
               </figure>
             </div>
             <template data-review-images>
               <figure>
                 <div class="project-review-image-frame project-review-image-frame--sum-sun">
-                  <img src="assets/sum-sun-overview.png" alt="ภาพขยายกราฟกระแสเงินและรายจ่ายตามหมวดหมู่" width="1280"
-                    height="900" loading="lazy" />
+                  <img src="assets/sum-sun-overview.webp" alt="ภาพขยายกราฟกระแสเงินและรายจ่ายตามหมวดหมู่" width="1280"
+                    height="900" loading="lazy" decoding="async" />
                 </div>
                 <figcaption>ภาพขยายกราฟเปรียบเทียบรายรับรายจ่ายและสัดส่วนค่าใช้จ่ายแต่ละหมวด</figcaption>
               </figure>
@@ -514,18 +519,84 @@
                 <p class="body-6">หน้าคะแนนรวมแสดงอันดับ ชื่อมหาวิทยาลัย และคะแนนของแต่ละทีมในแถวเดียวกัน ผู้ชมสามารถกดดูประกาศอันดับต่อได้จากหน้านี้</p>
               </div>
               <figure class="project-hover-image">
-                <img src="assets/it-quiz-arena-stage.png" alt="หน้าคะแนนรวมของ IT Quiz Arena แสดงอันดับของแต่ละมหาวิทยาลัย"
-                  width="1280" height="900" loading="lazy" />
+                <img src="assets/it-quiz-arena-stage.webp" alt="หน้าคะแนนรวมของ IT Quiz Arena แสดงอันดับของแต่ละมหาวิทยาลัย"
+                  width="1280" height="900" loading="lazy" decoding="async" />
                 <figcaption class="caption-5">หน้าคะแนนรวมสำหรับผู้ชมการแข่งขัน</figcaption>
               </figure>
             </div>
             <template data-review-images>
               <figure>
                 <div class="project-review-image-frame project-review-image-frame--quiz">
-                  <img src="assets/it-quiz-arena-stage.png" alt="ภาพขยายแถวอันดับ ชื่อมหาวิทยาลัย และคะแนนรวม" width="1280"
-                    height="900" loading="lazy" />
+                  <img src="assets/it-quiz-arena-stage.webp" alt="ภาพขยายแถวอันดับ ชื่อมหาวิทยาลัย และคะแนนรวม" width="1280"
+                    height="900" loading="lazy" decoding="async" />
                 </div>
                 <figcaption>ภาพขยายตารางอันดับและคะแนนของแต่ละทีม</figcaption>
+              </figure>
+            </template>
+          </article>
+
+          <article class="project-card reveal" tabindex="0">
+            <div class="project-meta">
+              <span class="caption-3">10</span>
+              <span class="caption-4">Student Organization · Web Design · Feedback Forms</span>
+            </div>
+            <div class="project-copy">
+              <h3 class="heading-3">Nova Party</h3>
+              <p class="body-6">เว็บไซต์แนะนำทีมและนโยบายของ Nova Party พร้อมช่องทางแจ้งปัญหาและส่งความคิดเห็นผ่าน Walailak Plus</p>
+            </div>
+            <div class="project-hover-detail">
+              <div class="project-hover-copy">
+                <h4 class="heading-6">Nova Party</h4>
+                <p class="body-6">หน้าแรกรวมทางเข้าสามส่วน ได้แก่ หน้าแนะนำสมาชิก หน้านโยบาย และ Walailak Plus ซึ่งแยกแบบฟอร์มแจ้งปัญหาพร้อมแนบภาพออกจากแบบฟอร์มส่งความคิดเห็น</p>
+              </div>
+              <figure class="project-hover-image">
+                <img src="assets/nova-home.webp" alt="หน้าแรก Nova Party แสดงโลโก้บนพื้นหลังอวกาศและเมนูหลัก"
+                  width="1920" height="1080" loading="lazy" decoding="async" />
+                <figcaption class="caption-5">หน้าแรก Nova Party และทางเข้าสู่ทั้งสามส่วนของเว็บไซต์</figcaption>
+              </figure>
+            </div>
+            <template data-review-images>
+              <figure>
+                <video muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1440" height="810"
+                  poster="assets/nova-home.webp" aria-label="คลิปสาธิตหน้าแรก Nova Party">
+                  <source src="assets/nova-home-demo.mp4" type="video/mp4" />
+                  <a href="assets/nova-home-demo.mp4">เปิดคลิปสาธิตหน้าแรก</a>
+                </video>
+                <figcaption>สาธิตการเลื่อนหน้าแรกและการโต้ตอบกับการ์ดเมนูทั้งสาม</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/nova-members.webp" alt="หน้า Introduce Member แสดงการ์ดรูปสมาชิก Nova Party"
+                  width="1920" height="1080" loading="lazy" decoding="async" />
+                <figcaption>หน้า Introduce Member จัดภาพและข้อมูลสมาชิกเป็นการ์ด</figcaption>
+              </figure>
+              <figure>
+                <video muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1440" height="810"
+                  poster="assets/nova-members.webp" aria-label="คลิปสาธิตหน้าแนะนำสมาชิก Nova Party">
+                  <source src="assets/nova-members-demo.mp4" type="video/mp4" />
+                  <a href="assets/nova-members-demo.mp4">เปิดคลิปสาธิตหน้าแนะนำสมาชิก</a>
+                </video>
+                <figcaption>สาธิตการเลื่อนดูรายชื่อและบทบาทของสมาชิก</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/nova-policies.webp" alt="หน้า Policy Of Us แสดงนโยบายของ Nova Party"
+                  width="1920" height="1080" loading="lazy" decoding="async" />
+                <figcaption>หน้า Policy Of Us แบ่งนโยบายออกเป็น Network, Opportunity, Vision และ Action</figcaption>
+              </figure>
+              <figure>
+                <video muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1440" height="810"
+                  poster="assets/nova-policies.webp" aria-label="คลิปสาธิตหน้านโยบาย Nova Party">
+                  <source src="assets/nova-policies-demo.mp4" type="video/mp4" />
+                  <a href="assets/nova-policies-demo.mp4">เปิดคลิปสาธิตหน้านโยบาย</a>
+                </video>
+                <figcaption>คลิปเลื่อนอ่านรายละเอียดส่วนท้ายของหน้านโยบาย</figcaption>
+              </figure>
+              <figure>
+                <video muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1440" height="690"
+                  poster="assets/nova-walailak-plus-poster.webp" aria-label="คลิปสาธิตแบบฟอร์ม Walailak Plus">
+                  <source src="assets/nova-walailak-plus-demo.mp4" type="video/mp4" />
+                  <a href="assets/nova-walailak-plus-demo.mp4">เปิดคลิปสาธิต Walailak Plus</a>
+                </video>
+                <figcaption>Walailak Plus สาธิตการกรอกแบบฟอร์มแจ้งปัญหา แนบรูป และส่งความคิดเห็น</figcaption>
               </figure>
             </template>
           </article>
@@ -713,7 +784,7 @@
     <p class="footer-copy caption-5">© <span data-current-year></span> Fauzan Samoh. สงวนลิขสิทธิ์</p>
   </footer>
 
-    <script src="script.js?v=portrait-badge"></script>
+    <script src="script.js?v=fast-media"></script>
 </body>
 
 </html>
