@@ -153,49 +153,146 @@ if (projectReview?.showModal) {
   const controls = projectReview.querySelector("[data-review-controls]");
   const previous = projectReview.querySelector("[data-review-prev]");
   const next = projectReview.querySelector("[data-review-next]");
+  const playback = projectReview.querySelector("[data-review-playback]");
   const count = projectReview.querySelector("[data-review-count]");
   const liveLink = projectReview.querySelector("[data-review-link]");
   const reviewTitle = projectReview.querySelector("[data-review-title]");
   const reviewCategory = projectReview.querySelector("[data-review-category]");
   const reviewSummary = projectReview.querySelector("[data-review-summary]");
   const reviewDescription = projectReview.querySelector("[data-review-description]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let trigger;
   let activeSlide;
+  let activeVideo;
+  let hasVideos;
+  let galleryVisible;
+  let playing;
+  let advanceTimer;
+  let settleTimer;
+  let pressedBackdrop = false;
 
   const currentSlide = () => Math.round(gallery.scrollLeft / (gallery.clientWidth || 1));
 
-  const updateGallery = () => {
-    const total = gallery.childElementCount;
-    const index = currentSlide();
-    const slide = gallery.children[index];
-    if (!slide || slide === activeSlide) return;
-
-    activeSlide?.classList.remove("is-current");
-    slide.classList.add("is-current");
-    activeSlide = slide;
-    count.textContent = `ภาพ ${index + 1} / ${total}`;
-    previous.setAttribute("aria-disabled", String(index <= 0));
-    next.setAttribute("aria-disabled", String(index >= total - 1));
+  const pauseSlide = () => {
+    window.clearTimeout(advanceTimer);
+    activeVideo?.pause();
   };
 
-  const moveSlide = (direction) => {
-    const index = currentSlide() + direction;
-    if (index < 0 || index >= gallery.childElementCount) return;
+  const moveSlide = (direction, wrap = false) => {
+    const total = gallery.childElementCount;
+    if (!projectReview.open || total < 2) return;
+
+    const target = currentSlide() + direction;
+    const pastEdge = target < 0 || target >= total;
+    if (pastEdge && !wrap) return;
+
+    pauseSlide();
     gallery.scrollTo({
-      left: index * gallery.clientWidth,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      left: ((target + total) % total) * gallery.clientWidth,
+      behavior: pastEdge || reducedMotion.matches ? "instant" : "smooth",
     });
   };
 
-  gallery.addEventListener("scroll", updateGallery, { passive: true });
+  const canPlay = () => projectReview.open && playing && galleryVisible && settleTimer === undefined;
+
+  const scheduleAdvance = () => {
+    window.clearTimeout(advanceTimer);
+    if (!controls.hidden) advanceTimer = window.setTimeout(() => moveSlide(1, true), 5000);
+  };
+
+  const playSlide = () => {
+    if (!canPlay() || !activeSlide) return;
+
+    const video = activeVideo;
+    if (!video) {
+      scheduleAdvance();
+    } else if (video.ended) {
+      moveSlide(1, true);
+    } else {
+      video.play().catch(() => {
+        if (canPlay() && video === activeVideo) scheduleAdvance();
+      });
+    }
+  };
+
+  const updateGallery = () => {
+    const index = currentSlide();
+    const slide = gallery.children[index];
+    if (slide && slide !== activeSlide) {
+      activeSlide?.classList.remove("is-current");
+      slide.classList.add("is-current");
+      activeSlide = slide;
+      activeVideo = slide.querySelector("video");
+      if (activeVideo) activeVideo.currentTime = 0;
+
+      const total = gallery.childElementCount;
+      count.textContent = `${hasVideos ? "สื่อ" : "ภาพ"} ${index + 1} / ${total}`;
+      previous.setAttribute("aria-disabled", String(index === 0));
+      next.setAttribute("aria-disabled", String(index === total - 1));
+    }
+
+    playSlide();
+  };
+
+  const galleryObserver = "IntersectionObserver" in window
+    ? new IntersectionObserver(([entry]) => {
+        galleryVisible = entry.intersectionRatio >= 0.45;
+        if (galleryVisible) playSlide();
+        else pauseSlide();
+      }, { threshold: 0.45 })
+    : null;
+
+  const setPlayback = (enabled) => {
+    playing = enabled;
+    playback.textContent = playing ? "หยุดเล่นอัตโนมัติ" : "เล่นอัตโนมัติ";
+    count.setAttribute("aria-live", playing ? "off" : "polite");
+    if (playing) playSlide();
+    else pauseSlide();
+  };
+
+  gallery.addEventListener("scroll", () => {
+    if (!projectReview.open) return;
+
+    pauseSlide();
+    window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(() => {
+      settleTimer = undefined;
+      updateGallery();
+    }, 100);
+  }, { passive: true });
   previous.addEventListener("click", () => moveSlide(-1));
   next.addEventListener("click", () => moveSlide(1));
-  gallery.addEventListener("keydown", (event) => {
+  playback.addEventListener("click", () => setPlayback(!playing));
+
+  projectReview.addEventListener("keydown", (event) => {
+    if (!projectReview.open || controls.hidden || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     moveSlide(event.key === "ArrowLeft" ? -1 : 1);
   });
+
+  const isBackdrop = (event) => {
+    if (event.target !== projectReview) return false;
+    const { left, right, top, bottom } = projectReview.getBoundingClientRect();
+    return event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom;
+  };
+
+  projectReview.addEventListener("pointerdown", (event) => {
+    pressedBackdrop = isBackdrop(event);
+  });
+  projectReview.addEventListener("click", (event) => {
+    if (pressedBackdrop && isBackdrop(event)) projectReview.close();
+    pressedBackdrop = false;
+  });
+
   projectReview.addEventListener("close", () => {
+    galleryObserver?.disconnect();
+    pauseSlide();
+    window.clearTimeout(settleTimer);
+    settleTimer = undefined;
+    activeSlide = undefined;
+    activeVideo = undefined;
+    pressedBackdrop = false;
     body.classList.remove("project-review-open");
     trigger?.focus({ preventScroll: true });
   });
@@ -234,17 +331,29 @@ if (projectReview?.showModal) {
       reviewDescription.textContent = description;
       gallery.replaceChildren(cover.cloneNode(true));
       if (additional) gallery.append(additional.content.cloneNode(true));
+      const videos = gallery.querySelectorAll("video");
+      hasVideos = videos.length > 0;
+      videos.forEach((video) => {
+        video.muted = true;
+        video.addEventListener("ended", () => {
+          if (canPlay() && video === activeVideo) moveSlide(1, true);
+        });
+      });
+      gallery.setAttribute("aria-label", hasVideos ? "ภาพและวิดีโอประกอบผลงาน" : "ภาพประกอบผลงาน");
       controls.hidden = gallery.childElementCount < 2;
       gallery.tabIndex = controls.hidden ? -1 : 0;
       liveLink.hidden = !projectLink;
       if (projectLink) liveLink.href = projectLink.href;
       else liveLink.removeAttribute("href");
       trigger = button;
+      galleryVisible = !galleryObserver;
+      setPlayback(true);
       projectReview.showModal();
       body.classList.add("project-review-open");
       projectReview.scrollTop = 0;
       gallery.scrollLeft = 0;
       updateGallery();
+      galleryObserver?.observe(gallery);
     });
   });
 }

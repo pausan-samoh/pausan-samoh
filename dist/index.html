@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
     content="Portfolio ของ Fauzan Samoh นักพัฒนา Full Stack ที่สนใจสร้างเว็บใช้งานจริงและพร้อมร่วมงานสหกิจศึกษา" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#ffffff" />
   <meta property="og:title" content="Fauzan Samoh | Full Stack Developer Portfolio" />
   <meta property="og:description"
     content="ผลงาน ประสบการณ์ และวิธีคิดของนักพัฒนา Full Stack ที่พร้อมเรียนรู้จากระบบจริง" />
@@ -14,11 +14,11 @@
   <meta property="og:image" content="assets/fauzan-samoh.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <title>Fauzan Samoh | Full Stack Developer Portfolio</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon.svg?v=light-palette" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=review-motion" />
+  <link rel="stylesheet" href="styles.css?v=waves-and-reviews" />
 </head>
 
 <body>
@@ -79,55 +79,76 @@
   </div>
 
   <main id="main">
-    <section class="hero shell" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy reveal">
-        <p class="availability caption-3">
-          <span aria-hidden="true"></span>
-          พร้อมสำหรับสหกิจศึกษา
-        </p>
-        <p class="eyebrow caption-3">Full Stack Developer · Thailand</p>
-        <h1 class="heading-1" id="hero-title">
-          สร้างเว็บที่ไม่ได้แค่เปิดได้<br />
-          <span>แต่ช่วยให้งานเดินต่อ</span>
-        </h1>
-        <p class="hero-lead body-3">
-          ผม Fauzan Samoh นักศึกษา Intelligent Information Technology ที่สนใจพัฒนาเว็บตั้งแต่ส่วนติดต่อผู้ใช้
-          ระบบหลังบ้าน ไปจนถึงฐานข้อมูล เพื่อเปลี่ยนโจทย์จริงให้เป็นประสบการณ์ที่ใช้งานได้ชัดเจน
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary button-md"
-            href="mailto:fauzan.samoh@gmail.com?subject=พูดคุยเรื่องสหกิจศึกษา">
-            เริ่มคุยเรื่องสหกิจ
-            <span aria-hidden="true">↗</span>
-          </a>
-          <p class="proof-note caption-2">
-            GPA 3.68 · มีผลงานบนระบบมหาวิทยาลัยที่เปิดใช้งานจริง
+    <section class="hero-stage" id="top" aria-labelledby="hero-title">
+      <svg class="hero-waves" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="hero-wave-crest" d="M0 68 C180 4 300 4 480 68 S780 132 960 68 S1260 132 1440 68 V180 H0Z" />
+          <path id="hero-wave-ripple" d="M0 106 C160 154 320 154 480 106 S800 58 960 106 S1280 58 1440 106 V180 H0Z" />
+          <path id="hero-wave-edge" d="M0 141 C240 101 480 101 720 141 S1200 181 1440 141 V180 H0Z" />
+        </defs>
+        <g class="hero-wave hero-wave--crest">
+          <use href="#hero-wave-crest" />
+          <use href="#hero-wave-crest" x="1440" />
+        </g>
+        <g class="hero-wave hero-wave--ripple">
+          <use href="#hero-wave-ripple" />
+          <use href="#hero-wave-ripple" x="1440" />
+        </g>
+        <g class="hero-wave hero-wave--edge">
+          <use href="#hero-wave-edge" />
+          <use href="#hero-wave-edge" x="1440" />
+        </g>
+      </svg>
+      <div class="hero shell">
+        <div class="hero-copy reveal">
+          <p class="availability caption-3">
+            <span aria-hidden="true"></span>
+            พร้อมสำหรับสหกิจศึกษา
           </p>
-        </div>
-      </div>
-
-      <div class="hero-visual reveal" data-delay="1">
-        <div class="portrait-frame">
-          <img src="assets/fauzan-samoh.jpg" alt="ภาพโปรไฟล์ของ Fauzan Samoh" width="720" height="900"
-            fetchpriority="high" />
-        </div>
-        <div class="portrait-caption">
-          <div>
-            <p class="caption-4">ชื่อ</p>
-            <p class="title-3">Fauzan Samoh</p>
+          <p class="eyebrow caption-3">Full Stack Developer · Thailand</p>
+          <h1 class="heading-1" id="hero-title">
+            สร้างเว็บที่ไม่ได้แค่เปิดได้<br />
+            <span>แต่ช่วยให้งานเดินต่อ</span>
+          </h1>
+          <p class="hero-lead body-3">
+            ผม Fauzan Samoh นักศึกษา Intelligent Information Technology ที่สนใจพัฒนาเว็บตั้งแต่ส่วนติดต่อผู้ใช้
+            ระบบหลังบ้าน ไปจนถึงฐานข้อมูล เพื่อเปลี่ยนโจทย์จริงให้เป็นประสบการณ์ที่ใช้งานได้ชัดเจน
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary button-md"
+              href="mailto:fauzan.samoh@gmail.com?subject=พูดคุยเรื่องสหกิจศึกษา">
+              เริ่มคุยเรื่องสหกิจ
+              <span aria-hidden="true">↗</span>
+            </a>
+            <p class="proof-note caption-2">
+              GPA 3.68 · มีผลงานบนระบบมหาวิทยาลัยที่เปิดใช้งานจริง
+            </p>
           </div>
-          <div>
-            <p class="caption-4">ความสนใจ</p>
-            <p class="title-3">Full Stack</p>
-          </div>
         </div>
-        <span class="portrait-index caption-3">PORTFOLIO 2026</span>
-      </div>
 
-      <a class="scroll-cue caption-3" href="#about">
-        เลื่อนเพื่อดูผลงาน
-        <span aria-hidden="true">↓</span>
-      </a>
+        <div class="hero-visual reveal" data-delay="1">
+          <div class="portrait-frame">
+            <img src="assets/fauzan-samoh.jpg" alt="ภาพโปรไฟล์ของ Fauzan Samoh" width="720" height="900"
+              fetchpriority="high" />
+          </div>
+          <div class="portrait-caption">
+            <div>
+              <p class="caption-4">ชื่อ</p>
+              <p class="title-3">Fauzan Samoh</p>
+            </div>
+            <div>
+              <p class="caption-4">ความสนใจ</p>
+              <p class="title-3">Full Stack</p>
+            </div>
+          </div>
+          <span class="portrait-index caption-3">PORTFOLIO 2026</span>
+        </div>
+
+        <a class="scroll-cue caption-3" href="#about">
+          เลื่อนเพื่อดูผลงาน
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
     </section>
 
     <aside class="proof-bar" aria-label="ข้อมูลสำคัญ">
@@ -337,21 +358,64 @@
             </div>
             <div class="project-copy">
               <h3 class="heading-3">Joseph: King of Dreams</h3>
-              <p class="body-6">เว็บไซต์ประชาสัมพันธ์ละครเวทีสำหรับนำเสนอเรื่องราวและข้อมูลกิจกรรมอย่างเป็นลำดับ</p>
+              <p class="body-6">เว็บไซต์ละครเวทีของ English Drama Club มหาวิทยาลัยวลัยลักษณ์ รวมข้อมูลชมรม นักแสดง และผังที่นั่ง</p>
             </div>
             <span class="project-status caption-4">รายละเอียดกำลังจัดเตรียม</span>
             <div class="project-hover-detail">
               <div class="project-hover-copy">
                 <p class="caption-3">Project preview</p>
                 <h4 class="heading-6">Joseph: King of Dreams</h4>
-                <p class="body-6">เรียงเรื่องราวและข้อมูลกิจกรรมละครเวทีเป็นลำดับ เพื่อช่วยให้ผู้ชมเข้าใจเนื้อหาและรายละเอียดงาน</p>
+                <p class="body-6">หน้าแรกพาผู้ชมไปยังข้อมูลชมรม รายชื่อตัวละคร และหน้าตรวจสอบที่นั่ง ซึ่งแสดงตำแหน่งโซนเทียบกับเวทีพร้อมสถานะของแต่ละที่นั่ง</p>
               </div>
               <figure class="project-hover-image">
-                <img src="assets/project-joseph.svg" alt="ภาพประกอบเว็บไซต์ประชาสัมพันธ์ละครเวที" width="800"
-                  height="500" />
-                <figcaption class="caption-5">ภาพประกอบแนวหน้าจอ</figcaption>
+                <img src="assets/joseph-home.png" alt="หน้าแรก Joseph: King of Dreams พร้อมเมนูข้อมูลชมรม นักแสดง และตรวจสอบที่นั่ง"
+                  width="1920" height="1080" loading="lazy" />
+                <figcaption class="caption-5">หน้าแรกและเมนูหลักของเว็บไซต์</figcaption>
               </figure>
             </div>
+            <template data-review-images>
+              <figure>
+                <video muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1920" height="1080"
+                  poster="assets/joseph-home.png" aria-label="วิดีโอสาธิตเว็บไซต์ Joseph คลิปที่ 1">
+                  <source src="assets/joseph-walkthrough.mp4" type="video/mp4" />
+                  <a href="assets/joseph-walkthrough.mp4">เปิดไฟล์วิดีโอคลิปที่ 1</a>
+                </video>
+                <figcaption>วิดีโอสาธิตเว็บไซต์ Joseph คลิปที่ 1</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/joseph-drama-club.png" alt="หน้าแนะนำชมรมละครเวทีภาษาอังกฤษของมหาวิทยาลัยวลัยลักษณ์"
+                  width="1920" height="1080" loading="lazy" />
+                <figcaption>หน้า English Drama Club แนะนำชมรมและเล่าที่มาของกิจกรรมละครเวที</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/joseph-characters.png" alt="การ์ดภาพถ่ายและชื่อของตัวละครในเรื่อง Joseph"
+                  width="1920" height="1080" loading="lazy" />
+                <figcaption>หน้าตัวละครใช้ภาพถ่ายและชื่อภาษาไทยกับภาษาอังกฤษเพื่อแนะนำตัวละครหลัก</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/joseph-seating-zones.png" alt="แผนผังโซนที่นั่งแสดงตำแหน่งโซน E และ F เทียบกับเวที"
+                  width="1920" height="1080" loading="lazy" />
+                <figcaption>ผังเลือกโซนแสดงตำแหน่งที่นั่งเทียบกับเวทีก่อนเปิดดูที่นั่งรายตัว</figcaption>
+              </figure>
+              <figure>
+                <video muted playsinline disablepictureinpicture disableremoteplayback preload="none" width="1920" height="1080"
+                  poster="assets/joseph-seat-availability.png" aria-label="วิดีโอสาธิตเว็บไซต์ Joseph คลิปที่ 2">
+                  <source src="assets/joseph-seating-demo.mp4" type="video/mp4" />
+                  <a href="assets/joseph-seating-demo.mp4">เปิดไฟล์วิดีโอคลิปที่ 2</a>
+                </video>
+                <figcaption>วิดีโอสาธิตเว็บไซต์ Joseph คลิปที่ 2</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/joseph-seat-availability.png" alt="แผนผังที่นั่งโซน Standard 1 พร้อมคำอธิบายสถานะที่นั่ง"
+                  width="1920" height="1080" loading="lazy" />
+                <figcaption>ผังรายที่นั่งใน Standard Zone 1 แสดงเลขแถวและแยกสีตามสถานะที่นั่ง</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/joseph-seat-data.png" alt="ตารางข้อมูลที่นั่งแสดงรหัส ประเภท โซน และสถานะ"
+                  width="1920" height="1080" loading="lazy" />
+                <figcaption>ตัวอย่างตารางจัดการข้อมูลที่นั่ง แยกตามรหัส ประเภท โซน และสถานะ</figcaption>
+              </figure>
+            </template>
           </article>
 
           <article class="project-card project-featured reveal" tabindex="0">
@@ -465,10 +529,13 @@
         <p class="body-3 project-review-summary" data-review-summary></p>
         <p class="body-3 project-review-description" data-review-description></p>
         <div class="project-review-gallery" data-review-gallery tabindex="0" role="region" aria-label="ภาพประกอบผลงาน"></div>
-        <div class="project-review-controls" data-review-controls hidden>
-          <button class="project-review-button button-sm" type="button" data-review-prev>ก่อนหน้า</button>
-          <p class="caption-2" data-review-count aria-live="polite"></p>
-          <button class="project-review-button button-sm" type="button" data-review-next>ถัดไป</button>
+        <div data-review-controls hidden>
+          <div class="project-review-controls">
+            <button class="project-review-button button-sm" type="button" data-review-prev>ก่อนหน้า</button>
+            <p class="caption-2" data-review-count aria-live="off"></p>
+            <button class="project-review-button button-sm" type="button" data-review-next>ถัดไป</button>
+          </div>
+          <button class="project-review-button project-review-playback button-sm" type="button" data-review-playback>หยุดเล่นอัตโนมัติ</button>
         </div>
         <a class="project-link button-sm" data-review-link target="_blank" rel="noreferrer" hidden>ดูเว็บไซต์จริง</a>
       </div>
@@ -617,7 +684,7 @@
     <p class="footer-copy caption-5">© <span data-current-year></span> Fauzan Samoh. สงวนลิขสิทธิ์</p>
   </footer>
 
-    <script src="script.js?v=review-motion"></script>
+    <script src="script.js?v=waves-and-reviews"></script>
 </body>
 
 </html>
