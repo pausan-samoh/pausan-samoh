@@ -1242,6 +1242,86 @@ p {
   object-position: center 80%;
 }
 
+.year-one-photos {
+  max-width: 288px;
+  margin: 24px auto 0;
+}
+
+@media (min-width: 961px) {
+  .about-chapter--year-one {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(40%, 288px);
+    align-items: center;
+    gap: 32px;
+  }
+
+  .year-one-photos {
+    margin: 0;
+  }
+}
+
+.year-one-photos figure > a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.year-one-photos figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+
+.year-one-photos figure > a:focus-visible {
+  outline-offset: -4px;
+}
+
+.year-one-photos [data-photo-progress] {
+  z-index: 1;
+}
+
+.year-one-photo-arrows:not([hidden]) {
+  position: absolute;
+  z-index: 2;
+  inset: 1px 1px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  aspect-ratio: 3 / 2;
+  padding-inline: 8px;
+  pointer-events: none;
+}
+
+.project-review-button.year-one-photo-arrow {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  background: var(--surface);
+  border-radius: 50%;
+  pointer-events: auto;
+}
+
+.year-one-photo-arrow::before {
+  width: 12px;
+  height: 12px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: translateX(-2px) rotate(45deg);
+  content: "";
+}
+
+.year-one-photo-arrow[data-photo-prev]::before {
+  transform: translateX(2px) rotate(-135deg);
+}
+
+.year-one-photo-count {
+  margin-top: 8px;
+  text-align: center;
+}
+
 .story-photo figcaption {
   display: grid;
   gap: 4px;

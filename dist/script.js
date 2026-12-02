@@ -610,6 +610,129 @@ if (desktopLinks.length) {
   }
 }
 
+const yearOnePhotos = document.querySelector("[data-year-one-photos]");
+
+if (yearOnePhotos) {
+  const gallery = yearOnePhotos.querySelector("#year-one-gallery");
+  const slides = [...gallery.children];
+  const previous = yearOnePhotos.querySelector("[data-photo-prev]");
+  const next = yearOnePhotos.querySelector("[data-photo-next]");
+  const count = yearOnePhotos.querySelector("[data-photo-count]");
+  const progress = yearOnePhotos.querySelector("[data-photo-progress]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const duration = 5000;
+  const loopCover = slides[0].cloneNode(true);
+  loopCover.inert = true;
+  loopCover.setAttribute("aria-hidden", "true");
+  loopCover.classList.add("project-review-loop-cover");
+  gallery.append(loopCover);
+
+  let active = -1;
+  let visible = !("IntersectionObserver" in window);
+  let remaining = duration;
+  let deadline;
+  let progressFrame;
+  let settleTimer;
+
+  const move = (index, behavior = reducedMotion.matches ? "instant" : "smooth") => {
+    gallery.scrollTo({ left: index * gallery.clientWidth, behavior });
+  };
+
+  const pauseProgress = () => {
+    window.cancelAnimationFrame(progressFrame);
+    if (deadline === undefined) return;
+
+    remaining = Math.max(0, deadline - performance.now());
+    progress.value = 1 - remaining / duration;
+    deadline = undefined;
+  };
+
+  const tick = (now) => {
+    progress.value = 1 - Math.max(0, deadline - now) / duration;
+    if (now < deadline) {
+      progressFrame = window.requestAnimationFrame(tick);
+      return;
+    }
+
+    pauseProgress();
+    move(active + 1);
+  };
+
+  const syncPlayback = () => {
+    if (!visible || document.hidden || gallery.querySelector("a:focus") || settleTimer !== undefined) {
+      pauseProgress();
+      return;
+    }
+    if (deadline !== undefined) return;
+
+    deadline = performance.now() + remaining;
+    progressFrame = window.requestAnimationFrame(tick);
+  };
+
+  const updateSlide = () => {
+    const index = Math.round(gallery.scrollLeft / (gallery.clientWidth || 1));
+    if (index === slides.length) move(0, "instant");
+    const currentIndex = index % slides.length;
+    if (currentIndex !== active) {
+      pauseProgress();
+      active = currentIndex;
+      remaining = duration;
+      progress.value = 0;
+      slides.forEach((slide, position) => {
+        const current = position === active;
+        slide.classList.toggle("is-current", current);
+        slide.querySelector("a").tabIndex = current ? 0 : -1;
+      });
+      count.textContent = `ภาพ ${active + 1} / ${slides.length}`;
+      previous.setAttribute("aria-disabled", String(active === 0));
+      next.setAttribute("aria-disabled", String(active === slides.length - 1));
+    }
+    syncPlayback();
+  };
+
+  const step = (direction) => {
+    const target = active + direction;
+    if (target < 0 || target >= slides.length) return;
+
+    pauseProgress();
+    move(target);
+  };
+
+  gallery.addEventListener("scroll", () => {
+    pauseProgress();
+    window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(() => {
+      settleTimer = undefined;
+      updateSlide();
+    }, 100);
+  }, { passive: true });
+  previous.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  gallery.addEventListener("focusin", syncPlayback);
+  gallery.addEventListener("focusout", (event) => {
+    if (!gallery.contains(event.relatedTarget)) window.requestAnimationFrame(syncPlayback);
+  });
+  yearOnePhotos.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+    event.preventDefault();
+    step(event.key === "ArrowLeft" ? -1 : 1);
+  });
+  document.addEventListener("visibilitychange", syncPlayback);
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.45;
+      syncPlayback();
+    }, { threshold: 0.45 });
+    observer.observe(gallery);
+  }
+  yearOnePhotos.querySelector("[data-photo-controls]").hidden = false;
+  count.hidden = false;
+  progress.hidden = false;
+  updateSlide();
+}
+
 const projectReview = document.querySelector("#project-review");
 
 if (projectReview?.showModal) {
