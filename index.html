@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=sky-white-end" />
+  <link rel="stylesheet" href="styles.css?v=about-photo-timeline" />
 </head>
 
 <body>
@@ -221,41 +221,91 @@
         </svg>
       </div>
       <div class="shell">
-        <div class="section-intro reveal-group">
-          <p class="section-kicker caption-3">01 · สิ่งที่ผมนำมาให้ทีม</p>
-          <h2 class="heading-2" id="about-title">คิดเป็นระบบ<br />และลงมือให้เห็นผล</h2>
-          <p class="body-3">
-            ประสบการณ์จากโปรเจกต์กิจกรรมนักศึกษาและระบบบริการ ทำให้ผมเรียนรู้ว่าหน้าเว็บที่ดีต้องตอบทั้งผู้ใช้ ทีมงาน
-            และข้อจำกัดของระบบจริง
-          </p>
+        <div class="about-intro reveal-group">
+          <div class="about-intro-copy">
+            <p class="section-kicker caption-3">01 · เกี่ยวกับผม</p>
+            <h2 class="heading-2" id="about-title">จากคำถามตอน ม.2<br />สู่การทำเว็บให้คนใช้จริง</h2>
+            <p>ตอนอยู่ ม.2 ผมสงสัยว่า <strong>โปรแกรมหนึ่งโปรแกรมเขาสร้างกันยังไง?</strong>
+              ผมเลยลองหาคำตอบด้วยการลงมือเขียนเอง โปรแกรมแรกที่ผมใช้คือ PyCharm ของ JetBrains ตอนนั้นยังเขียนเล่น ๆ ตามความอยากรู้</p>
+            <p>พอขึ้น ม.5 หลังช่วงโควิด ผมเริ่มคิดจริงจังว่าตัวเองถนัดอะไร พอกลับมาลองเขียนโค้ดอีกครั้ง ผมก็รู้สึกว่าการทำเว็บคือสิ่งที่อยากทำต่อ
+              ผมลองลงแข่งวัดความรู้ช่วง ม.6 ก่อนเลือกเดินสายนี้เต็มตัว และได้รับทุนพัฒนาบัณฑิตจากมหาวิทยาลัยวลัยลักษณ์
+              ซึ่งเปิดโอกาสให้ผมศึกษาต่อระดับปริญญาโทในอนาคต</p>
+          </div>
+          <figure class="story-photo story-photo--featured">
+            <a href="assets/about-web-competition.webp" target="_blank" rel="noopener" aria-label="เปิดภาพประกาศผลการแข่งขันขนาดเต็มในแท็บใหม่">
+              <img src="assets/about-web-competition.webp" alt="โปสเตอร์ประกาศรางวัลรองชนะเลิศเหรียญเงิน การแข่งขันสร้าง Web Application" width="1440" height="1018" loading="lazy" decoding="async" />
+            </a>
+            <figcaption><strong>รองชนะเลิศ · เหรียญเงิน</strong><span>การแข่งขันสร้าง Web Application งานศิลปหัตถกรรมนักเรียน ครั้งที่ 71</span></figcaption>
+          </figure>
         </div>
 
-        <div class="benefit-grid">
-          <article class="benefit-card reveal">
-            <span class="benefit-icon" aria-hidden="true">01</span>
-            <h3 class="heading-6">เข้าใจโจทย์ก่อนเขียนโค้ด</h3>
-            <p class="body-6">เริ่มจากถามให้ชัด แยกสิ่งจำเป็นออกจากสิ่งที่ควรทำภายหลัง
-              แล้ววางลำดับงานให้ทีมเห็นภาพเดียวกัน</p>
-          </article>
-          <article class="benefit-card reveal" data-delay="1">
-            <span class="benefit-icon" aria-hidden="true">02</span>
-            <h3 class="heading-6">มองภาพครบทั้งระบบ</h3>
-            <p class="body-6">เชื่อมประสบการณ์ผู้ใช้กับโครงสร้างข้อมูลและระบบหลังบ้าน
-              เพื่อให้งานแต่ละส่วนทำงานร่วมกันได้จริง</p>
-          </article>
-          <article class="benefit-card reveal" data-delay="2">
-            <span class="benefit-icon" aria-hidden="true">03</span>
-            <h3 class="heading-6">สื่อสารความคืบหน้าชัดเจน</h3>
-            <p class="body-6">แบ่งงานเป็นช่วงสั้น ส่งสิ่งที่ตรวจได้ และบอกข้อจำกัดตรงไปตรงมาเพื่อให้ทีมตัดสินใจได้เร็วขึ้น
-            </p>
-          </article>
-          <article class="benefit-card reveal" data-delay="3">
-            <span class="benefit-icon" aria-hidden="true">04</span>
-            <h3 class="heading-6">ปรับงานจาก feedback</h3>
-            <p class="body-6">รับฟัง ทดสอบ และนำข้อเสนอแนะกลับมาปรับเป็นรอบ เพื่อให้ผลลัพธ์ดีขึ้นโดยไม่ยึดติดกับคำตอบแรก
-            </p>
-          </article>
-        </div>
+        <ol class="about-timeline" aria-label="เส้นทางการเรียนและการทำงาน">
+          <li class="about-milestone">
+            <span class="about-year caption-3">ปี 1</span>
+            <article class="about-chapter reveal">
+              <h3 class="heading-6">สมัครคนเดียว ได้เรียนรู้จากทีม</h3>
+              <p class="body-3">ตอนเข้ามหาวิทยาลัย ผมอยากได้ประสบการณ์เขียนโค้ดจากงานจริง พอเห็นองค์การบริหารองค์การนักศึกษา (อบ.)
+                เปิดรับอนุกรรมการ ผมก็สมัครเลย ถึงจะไม่มีเพื่อนสมัครด้วยก็ตาม ผมได้ทำงานฝ่ายไอทีหนึ่งปีเต็ม พี่ปี 2 สอนผมทั้ง Laravel, GitHub
+                และวิธีทำงานร่วมกัน ผมได้ช่วยทำเว็บเลือกตั้งและเว็บกิจกรรมนักศึกษา ส่วนงานออกแบบหน้าจอช่วงนั้นผมก็ได้ลองคิดและเขียนเองเป็นส่วนใหญ่</p>
+              <div class="story-photos">
+                <figure class="story-photo">
+                  <a href="assets/about-team-work.webp" target="_blank" rel="noopener" aria-label="เปิดภาพบรรยากาศทำงานกับทีมขนาดเต็มในแท็บใหม่">
+                    <img src="assets/about-team-work.webp" alt="ภาพกลุ่มระหว่างนั่งทำงานด้วยแล็ปท็อป" width="1440" height="1080" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>บรรยากาศระหว่างทำงานกับทีม</figcaption>
+                </figure>
+                <figure class="story-photo">
+                  <a href="assets/about-team-photo.webp" target="_blank" rel="noopener" aria-label="เปิดภาพถ่ายกลุ่มขนาดเต็มในแท็บใหม่">
+                    <img src="assets/about-team-photo.webp" alt="ภาพถ่ายกลุ่มกับเพื่อนและรุ่นพี่" width="1440" height="810" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>ภาพถ่ายกลุ่มในช่วงมหาวิทยาลัย</figcaption>
+                </figure>
+              </div>
+            </article>
+          </li>
+          <li class="about-milestone">
+            <span class="about-year caption-3">ปี 2</span>
+            <article class="about-chapter reveal">
+              <h3 class="heading-6">จากเว็บ Nova Party ถึง SLGE Services</h3>
+              <p class="body-3">หลังหมดวาระ ผมทำเว็บเปิดตัว Nova Party ทีมผมแพ้การเลือกตั้ง แต่ผมยังอยากทำเว็บและพัฒนาตัวเองต่อ
+                พอได้รับอีเมลชวนไปทำงานกับทีม WUSAB ในสังกัด SOLGEN สำนักพหุภาษา ผมก็ตอบตกลงทันที ช่วงนั้นผมได้ทำเว็บคู่มือ Fresh Start Event
+                และ SLGE Services ซึ่งเป็นระบบที่ใหญ่ที่สุดที่ผมเคยทำมาถึงตอนนั้น</p>
+              <div class="story-photos story-photos--scholarship">
+                <figure class="story-photo">
+                  <a href="assets/about-scholarship-stage.webp" target="_blank" rel="noopener" aria-label="เปิดภาพพิธีรับทุนขนาดเต็มในแท็บใหม่">
+                    <img src="assets/about-scholarship-stage.webp" alt="พิธีมอบทุนการศึกษาบนเวทีมหาวิทยาลัยวลัยลักษณ์" width="1125" height="1500" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>พิธีรับทุนที่มหาวิทยาลัยวลัยลักษณ์</figcaption>
+                </figure>
+                <figure class="story-photo">
+                  <a href="assets/about-scholarship-sign.webp" target="_blank" rel="noopener" aria-label="เปิดภาพป้ายทุนพัฒนาบัณฑิตขนาดเต็มในแท็บใหม่">
+                    <img src="assets/about-scholarship-sign.webp" alt="ป้ายทุนพัฒนาบัณฑิตสำหรับศตวรรษที่ 21 ประจำปีการศึกษา 2568" width="844" height="1500" loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>ทุนพัฒนาบัณฑิต · ปีการศึกษา 2568</figcaption>
+                </figure>
+              </div>
+            </article>
+          </li>
+          <li class="about-milestone">
+            <span class="about-year caption-3">ปี 3</span>
+            <article class="about-chapter reveal">
+              <h3 class="heading-6">จากเว็บละครเวทีสู่โปรเจกต์ใกล้ตัว</h3>
+              <p class="body-3">เดือนกรกฎาคม 2569 ผมทำเว็บไซต์ละครเวที Joseph: King of Dreams ปีนี้ผมยังให้เวลากับโปรเจกต์ของตัวเองมากขึ้น
+                ผมทำ Sum Sun ไว้ใช้บันทึกรายรับรายจ่าย และทำเว็บให้สาขา ITM ใช้แสดงคะแนนในการแข่งขันตอบคำถามวิชาการ
+                งานหนึ่งเริ่มจากสิ่งที่ผมอยากใช้เอง อีกงานเริ่มจากสิ่งที่การแข่งขันต้องใช้จริง</p>
+            </article>
+          </li>
+          <li class="about-milestone">
+            <span class="about-year caption-3">สหกิจ</span>
+            <article class="about-chapter about-chapter--next reveal">
+              <h3 class="heading-6">อยากเข้าใจว่าทีมพัฒนาซอฟต์แวร์ทำงานกันยังไง</h3>
+              <p class="body-3">เวลาสงสัยอะไร ผมชอบลองทำให้เห็นกับตัวเอง พอมองย้อนกลับไป ผมพัฒนาขึ้นจากการกล้าสมัคร กล้ารับงานใหม่
+                และมีคนในทีมคอยสอน ผมเลือก MFEC เป็นเป้าหมายสำหรับสหกิจ เพราะอยากเรียนรู้ว่าทีมพัฒนาซอฟต์แวร์ทำงานร่วมกันอย่างไร
+                ตั้งแต่คุยโจทย์ แบ่งงาน ไปจนถึงช่วยกันแก้ปัญหา</p>
+              <a class="about-work-link title-3" href="#work">ดูผลงานที่ผมทำ <span aria-hidden="true">↓</span></a>
+            </article>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -706,42 +756,9 @@
       </div>
     </section>
 
-    <section class="journey shell section" aria-labelledby="journey-title">
-      <div class="section-intro reveal-group">
-        <p class="section-kicker caption-3">04 · ประสบการณ์</p>
-        <h2 class="heading-2" id="journey-title">เรียนรู้จากงานจริง<br />ทีละบริบท</h2>
-        <p class="body-3">เส้นทางจากทีมเว็บองค์กรนักศึกษาไปสู่การเตรียมทำงานร่วมกับทีมพัฒนาซอฟต์แวร์ในองค์กร</p>
-      </div>
-
-      <div class="journey-grid">
-        <article class="journey-item reveal">
-          <p class="caption-3">ปัจจุบัน</p>
-          <h3 class="heading-6">เตรียมพร้อมสำหรับสหกิจศึกษา</h3>
-          <p class="body-6">ต่อยอดทักษะ Full Stack และจัดระบบผลงานเพื่อเตรียมทำงานกับทีมและระบบจริงในองค์กร</p>
-        </article>
-        <article class="journey-item reveal" data-delay="1">
-          <p class="caption-3">ปี 3</p>
-          <h3 class="heading-6">เว็บไซต์ประชาสัมพันธ์ละครเวที</h3>
-          <p class="body-6">พัฒนาเว็บไซต์สำหรับนำเสนอข้อมูลของ Joseph: King of Dreams ให้ผู้ชมเข้าใจเรื่องราวและกิจกรรม
-          </p>
-        </article>
-        <article class="journey-item reveal" data-delay="2">
-          <p class="caption-3">ปี 2</p>
-          <h3 class="heading-6">พัฒนา SLGE Services</h3>
-          <p class="body-6">ทำงานกับ WUSAB ในสังกัด Solgen
-            และพัฒนาเว็บไซต์ศูนย์บริการที่เปิดใช้งานภายใต้โดเมนมหาวิทยาลัย</p>
-        </article>
-        <article class="journey-item reveal" data-delay="3">
-          <p class="caption-3">ปี 1</p>
-          <h3 class="heading-6">ทีมเว็บองค์กรนักศึกษา</h3>
-          <p class="body-6">ร่วมพัฒนาเว็บเลือกตั้ง เว็บซ้อมเลือกตั้ง Freshy Award และเว็บไซต์กิจกรรมกีฬา</p>
-        </article>
-      </div>
-    </section>
-
     <section class="faq shell section" id="faq" aria-labelledby="faq-title">
       <div class="section-intro reveal-group">
-        <p class="section-kicker caption-3">05 · คำถามที่พบบ่อย</p>
+        <p class="section-kicker caption-3">04 · คำถามที่พบบ่อย</p>
         <h2 class="heading-2" id="faq-title">ข้อมูลก่อน<br />เริ่มคุยกัน</h2>
         <p class="body-3">คำตอบสั้น ๆ สำหรับทีมที่กำลังพิจารณานักศึกษาสหกิจด้านการพัฒนาเว็บ</p>
       </div>

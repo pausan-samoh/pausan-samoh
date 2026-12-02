@@ -1050,6 +1050,28 @@ p {
 .about > .shell {
   position: relative;
   z-index: 2;
+  max-width: 1120px;
+}
+
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  margin-bottom: 64px;
+}
+
+.about-intro-copy p:not(.section-kicker) {
+  max-width: 56ch;
+  color: var(--text-muted);
+}
+
+.about-intro-copy strong {
+  color: var(--text);
+}
+
+.about-intro-copy p:last-child {
+  margin-bottom: 0;
 }
 
 .about-weather {
@@ -1115,62 +1137,122 @@ p {
   color: var(--text-muted);
 }
 
-.benefit-grid {
+.about-timeline {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.benefit-card {
-  min-height: 288px;
+.about-timeline::before {
+  position: absolute;
+  inset: 20px auto 24px 39px;
+  width: 1px;
+  background: var(--line-strong);
+  content: "";
+}
+
+.about-milestone {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.about-year {
+  position: relative;
+  padding: 8px;
+  color: var(--accent-text);
+  background: var(--turquoise-wash);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-align: center;
+}
+
+.about-chapter {
   padding: 32px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 16px;
-  transition: transform 500ms var(--curve), background 300ms var(--curve), border-color 300ms var(--curve);
 }
 
-.benefit-card:hover {
-  background: var(--surface-raised);
-  border-color: var(--line-strong);
-  transform: translateY(-4px);
-}
-
-.benefit-icon {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 64px;
-  place-items: center;
-  color: var(--text);
-  background: var(--turquoise);
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 16px;
-}
-
-.benefit-card h3 {
+.about-chapter h3 {
   margin-bottom: 12px;
 }
 
-.benefit-card p {
-  max-width: 480px;
+.about-chapter p {
+  max-width: 74ch;
   margin-bottom: 0;
   color: var(--text-muted);
 }
 
-.benefit-card:nth-child(2) .benefit-icon {
-  background: var(--mimosa);
+.about-chapter--next {
+  background: var(--surface-raised);
 }
 
-.benefit-card:nth-child(3) .benefit-icon {
-  background: var(--desert-sun);
+.about-work-link {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding-block: 8px;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.benefit-card:nth-child(4) .benefit-icon {
-  color: var(--canvas);
-  background: var(--lilac);
+.story-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.story-photo {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.story-photo a {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: zoom-in;
+}
+
+.story-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.story-photo--featured img {
+  aspect-ratio: auto;
+}
+
+.story-photos--scholarship img {
+  object-position: center 80%;
+}
+
+.story-photo figcaption {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.story-photo figcaption strong {
+  color: var(--text);
 }
 
 .work,
@@ -1818,38 +1900,6 @@ body.project-review-open {
   border-radius: 8px;
 }
 
-.journey {
-  padding-top: 0;
-}
-
-.journey-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-}
-
-.journey-item {
-  min-height: 240px;
-  padding: 32px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-}
-
-.journey-item > .caption-3 {
-  margin-bottom: 48px;
-  color: var(--accent-text);
-}
-
-.journey-item h3 {
-  margin-bottom: 12px;
-}
-
-.journey-item .body-6 {
-  margin-bottom: 0;
-  color: var(--text-muted);
-}
-
 .faq {
   border-top: 1px solid var(--line);
 }
@@ -2087,25 +2137,14 @@ body.project-review-open {
   transform: translateY(0);
 }
 
-.benefit-card.reveal,
 .project-card.reveal,
-.process-list > li.reveal,
-.journey-item.reveal {
+.process-list > li.reveal {
   transform: translateY(var(--reveal-shift)) scale(var(--reveal-scale));
 }
 
-.benefit-card.reveal.visible,
 .project-card.reveal.visible,
-.process-list > li.reveal.visible,
-.journey-item.reveal.visible {
+.process-list > li.reveal.visible {
   transform: translateY(0) scale(1);
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .benefit-card.reveal.visible:hover {
-    box-shadow: 0 12px 28px var(--shadow-color);
-    transform: translateY(-4px);
-  }
 }
 
 :focus-visible {
@@ -2217,14 +2256,27 @@ body.project-review-open {
     margin-bottom: 0;
   }
 
-  .benefit-grid,
-  .journey-grid {
+  .about-intro {
     grid-template-columns: 1fr;
+    margin-bottom: 40px;
   }
 
-  .benefit-card {
-    min-height: 264px;
+  .about-chapter {
     padding: 24px;
+  }
+
+  .about-milestone {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .about-timeline::before {
+    display: none;
+  }
+
+  .about-year {
+    justify-self: start;
+    padding-inline: 16px;
   }
 
   .project-card {
@@ -2316,6 +2368,10 @@ body.project-review-open {
 }
 
 @media (max-width: 420px) {
+  .story-photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .site-header {
     top: 8px;
     width: calc(100% - 16px);
