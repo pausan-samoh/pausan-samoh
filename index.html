@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=glass-card-cursor" />
+  <link rel="stylesheet" href="styles.css?v=sky-white-end" />
 </head>
 
 <body>
@@ -192,41 +192,70 @@
       </h2>
     </section>
 
-    <section class="about shell section" id="about" aria-labelledby="about-title">
-      <div class="section-intro reveal-group">
-        <p class="section-kicker caption-3">01 · สิ่งที่ผมนำมาให้ทีม</p>
-        <h2 class="heading-2" id="about-title">คิดเป็นระบบ<br />และลงมือให้เห็นผล</h2>
-        <p class="body-3">
-          ประสบการณ์จากโปรเจกต์กิจกรรมนักศึกษาและระบบบริการ ทำให้ผมเรียนรู้ว่าหน้าเว็บที่ดีต้องตอบทั้งผู้ใช้ ทีมงาน
-          และข้อจำกัดของระบบจริง
-        </p>
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="about-weather" aria-hidden="true">
+        <canvas class="about-rain" data-about-rain></canvas>
+        <svg class="about-clouds" viewBox="0 0 1440 160" preserveAspectRatio="none" focusable="false">
+          <g class="about-clouds-back">
+            <ellipse cx="86" cy="18" rx="245" ry="127" />
+            <ellipse cx="491" cy="17" rx="255" ry="113" />
+            <ellipse cx="888" cy="18" rx="260" ry="130" />
+            <ellipse cx="1294" cy="17" rx="270" ry="119" />
+          </g>
+          <g class="about-clouds-middle">
+            <ellipse cx="-10" cy="11" rx="196" ry="108" />
+            <ellipse cx="333" cy="12" rx="243" ry="106" />
+            <ellipse cx="718" cy="13" rx="227" ry="96" />
+            <ellipse cx="1086" cy="12" rx="238" ry="106" />
+            <ellipse cx="1435" cy="12" rx="190" ry="103" />
+          </g>
+          <g class="about-clouds-front">
+            <rect width="1440" height="22" />
+            <ellipse cx="65" cy="10" rx="185" ry="75" />
+            <ellipse cx="354" cy="10" rx="190" ry="78" />
+            <ellipse cx="643" cy="9" rx="170" ry="65" />
+            <ellipse cx="911" cy="12" rx="194" ry="76" />
+            <ellipse cx="1214" cy="11" rx="192" ry="70" />
+            <ellipse cx="1480" cy="10" rx="154" ry="61" />
+          </g>
+        </svg>
       </div>
+      <div class="shell">
+        <div class="section-intro reveal-group">
+          <p class="section-kicker caption-3">01 · สิ่งที่ผมนำมาให้ทีม</p>
+          <h2 class="heading-2" id="about-title">คิดเป็นระบบ<br />และลงมือให้เห็นผล</h2>
+          <p class="body-3">
+            ประสบการณ์จากโปรเจกต์กิจกรรมนักศึกษาและระบบบริการ ทำให้ผมเรียนรู้ว่าหน้าเว็บที่ดีต้องตอบทั้งผู้ใช้ ทีมงาน
+            และข้อจำกัดของระบบจริง
+          </p>
+        </div>
 
-      <div class="benefit-grid">
-        <article class="benefit-card reveal">
-          <span class="benefit-icon" aria-hidden="true">01</span>
-          <h3 class="heading-6">เข้าใจโจทย์ก่อนเขียนโค้ด</h3>
-          <p class="body-6">เริ่มจากถามให้ชัด แยกสิ่งจำเป็นออกจากสิ่งที่ควรทำภายหลัง
-            แล้ววางลำดับงานให้ทีมเห็นภาพเดียวกัน</p>
-        </article>
-        <article class="benefit-card reveal" data-delay="1">
-          <span class="benefit-icon" aria-hidden="true">02</span>
-          <h3 class="heading-6">มองภาพครบทั้งระบบ</h3>
-          <p class="body-6">เชื่อมประสบการณ์ผู้ใช้กับโครงสร้างข้อมูลและระบบหลังบ้าน
-            เพื่อให้งานแต่ละส่วนทำงานร่วมกันได้จริง</p>
-        </article>
-        <article class="benefit-card reveal" data-delay="2">
-          <span class="benefit-icon" aria-hidden="true">03</span>
-          <h3 class="heading-6">สื่อสารความคืบหน้าชัดเจน</h3>
-          <p class="body-6">แบ่งงานเป็นช่วงสั้น ส่งสิ่งที่ตรวจได้ และบอกข้อจำกัดตรงไปตรงมาเพื่อให้ทีมตัดสินใจได้เร็วขึ้น
-          </p>
-        </article>
-        <article class="benefit-card reveal" data-delay="3">
-          <span class="benefit-icon" aria-hidden="true">04</span>
-          <h3 class="heading-6">ปรับงานจาก feedback</h3>
-          <p class="body-6">รับฟัง ทดสอบ และนำข้อเสนอแนะกลับมาปรับเป็นรอบ เพื่อให้ผลลัพธ์ดีขึ้นโดยไม่ยึดติดกับคำตอบแรก
-          </p>
-        </article>
+        <div class="benefit-grid">
+          <article class="benefit-card reveal">
+            <span class="benefit-icon" aria-hidden="true">01</span>
+            <h3 class="heading-6">เข้าใจโจทย์ก่อนเขียนโค้ด</h3>
+            <p class="body-6">เริ่มจากถามให้ชัด แยกสิ่งจำเป็นออกจากสิ่งที่ควรทำภายหลัง
+              แล้ววางลำดับงานให้ทีมเห็นภาพเดียวกัน</p>
+          </article>
+          <article class="benefit-card reveal" data-delay="1">
+            <span class="benefit-icon" aria-hidden="true">02</span>
+            <h3 class="heading-6">มองภาพครบทั้งระบบ</h3>
+            <p class="body-6">เชื่อมประสบการณ์ผู้ใช้กับโครงสร้างข้อมูลและระบบหลังบ้าน
+              เพื่อให้งานแต่ละส่วนทำงานร่วมกันได้จริง</p>
+          </article>
+          <article class="benefit-card reveal" data-delay="2">
+            <span class="benefit-icon" aria-hidden="true">03</span>
+            <h3 class="heading-6">สื่อสารความคืบหน้าชัดเจน</h3>
+            <p class="body-6">แบ่งงานเป็นช่วงสั้น ส่งสิ่งที่ตรวจได้ และบอกข้อจำกัดตรงไปตรงมาเพื่อให้ทีมตัดสินใจได้เร็วขึ้น
+            </p>
+          </article>
+          <article class="benefit-card reveal" data-delay="3">
+            <span class="benefit-icon" aria-hidden="true">04</span>
+            <h3 class="heading-6">ปรับงานจาก feedback</h3>
+            <p class="body-6">รับฟัง ทดสอบ และนำข้อเสนอแนะกลับมาปรับเป็นรอบ เพื่อให้ผลลัพธ์ดีขึ้นโดยไม่ยึดติดกับคำตอบแรก
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -784,7 +813,7 @@
     <p class="footer-copy caption-5">© <span data-current-year></span> Fauzan Samoh. สงวนลิขสิทธิ์</p>
   </footer>
 
-    <script src="script.js?v=fast-media"></script>
+    <script src="script.js?v=layered-clouds"></script>
 </body>
 
 </html>

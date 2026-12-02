@@ -1039,6 +1039,59 @@ p {
   color: var(--text);
 }
 
+.about.section {
+  --cloud-height: clamp(112px, 14vw, 176px);
+  --rain-trail: clamp(80px, 8vw, 96px);
+  position: relative;
+  padding-block-start: calc(var(--cloud-height) + 44px);
+  background: linear-gradient(180deg, #f5fbfe 0 var(--cloud-height), var(--canvas) 82%);
+}
+
+.about > .shell {
+  position: relative;
+  z-index: 2;
+}
+
+.about-weather {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 calc(-1 * var(--rain-trail));
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.about-clouds {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  width: max(100%, 900px);
+  height: var(--cloud-height);
+  fill: var(--canvas);
+  transform: translateX(-50%);
+}
+
+.about-clouds-back {
+  fill: #e4f2f9;
+}
+
+.about-clouds-middle {
+  fill: #f0e8f6;
+}
+
+.about-rain {
+  display: none;
+  position: absolute;
+  inset: calc(var(--cloud-height) * 0.64) 0 0;
+  width: 100%;
+  height: calc(100% - var(--cloud-height) * 0.64);
+  mask-image: linear-gradient(transparent, #000 5%, #000 92%, transparent);
+}
+
+@media (min-width: 961px) and (hover: hover) and (pointer: fine) {
+  .about-rain {
+    display: block;
+  }
+}
+
 .section-intro {
   display: grid;
   grid-template-columns: minmax(260px, 1fr) minmax(260px, 0.55fr);
