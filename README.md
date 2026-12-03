@@ -2,19 +2,28 @@
 
 เว็บพอร์ตโฟลิโอหน้าเดียวสำหรับนักศึกษาที่กำลังสมัครสหกิจ พร้อมหน้า Resume ที่พิมพ์หรือบันทึกเป็น PDF ได้
 
-## ไฟล์สำคัญ
+## โครงสร้างโปรเจกต์
 
-- `index.html` — เนื้อหาหน้า Portfolio
-- `styles.css` — สี เลย์เอาต์ และ responsive design
-- `script.js` — mobile menu, dark mode, command palette, animation และ project preview
-- `resume.html` / `resume.css` — Resume แบบ A4
+```text
+dist/
+├── index.html          หน้า Portfolio
+├── resume.html         Resume แบบ A4
+├── privacy.html        นโยบายความเป็นส่วนตัว
+├── terms.html          ข้อกำหนดการใช้งาน
+├── 404.html            หน้าไม่พบไฟล์
+├── css/                สไตล์ Portfolio และ Resume
+├── js/                 เมนู แอนิเมชัน และรีวิวผลงาน
+└── assets/             รูปและวิดีโอ แยกเป็น profile, about และ projects
+```
+
+แก้ไฟล์เว็บใน `dist/` ได้โดยตรง ทั้ง GitHub Pages และ Sites ใช้โฟลเดอร์นี้เผยแพร่เว็บโดยไม่ต้อง build เพิ่ม
 
 ## เริ่มใช้งาน
 
-เปิด `index.html` ได้ทันที หรือรัน local server:
+เปิด `dist/index.html` ได้ทันที หรือรัน local server จากโฟลเดอร์โปรเจกต์
 
 ```powershell
-python -m http.server 4173
+python -m http.server 4173 --directory dist
 ```
 
 แล้วเปิด `http://localhost:4173`
@@ -44,7 +53,7 @@ git push -u origin main
 1. แทนที่กล่อง `YOUR PHOTO` ด้วย `<img>` รูปโปรไฟล์ของคุณ
 2. เพิ่มรายละเอียดเทคโนโลยี บทบาท และลิงก์ Demo/GitHub ให้แต่ละโปรเจกต์เมื่อข้อมูลพร้อม
 3. ตรวจชื่อโปรเจกต์และคำอธิบายผลงานให้ตรงกับสิ่งที่ทำจริง
-4. เปิด `resume.html` เพื่อตรวจสอบและบันทึกเป็น PDF
+4. เปิด `dist/resume.html` เพื่อตรวจสอบและบันทึกเป็น PDF
 5. ตรวจอีเมลและเบอร์โทรทุกจุดก่อนเผยแพร่สู่สาธารณะ
 
 ## แนวทางดีไซน์จาก 21st.dev
