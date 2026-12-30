@@ -753,7 +753,7 @@ p {
   --strap-attach-x: 82%;
   --strap-attach-y: 25px;
   position: relative;
-  width: min(calc(100% - 20px), 296px);
+  width: min(calc(100% - 20px), 320px);
   margin-right: 20px;
   justify-self: end;
 }
@@ -843,12 +843,28 @@ p {
   color: var(--text-muted);
 }
 
+.portrait-frame {
+  position: relative;
+  height: clamp(184px, 20vw, 236px);
+  background: var(--turquoise-wash);
+  border-radius: 10px;
+}
+
 .portrait-frame img {
   width: 100%;
-  height: clamp(228px, 20vw, 280px);
-  object-fit: cover;
-  object-position: center 25%;
-  border-radius: 10px;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.hero-visual[data-draggable] .portrait-frame img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(100%, 294px);
+  height: auto;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 3px 12px var(--shadow-color));
 }
 
 .portrait-caption {
@@ -1023,6 +1039,24 @@ p {
 .process-list dt {
   color: var(--accent-text);
   font-weight: 600;
+}
+
+.skill-list dt {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.skill-list svg {
+  align-self: flex-start;
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .about.section {
@@ -2269,11 +2303,9 @@ body.project-review-open {
   }
 
   .portrait-frame {
-    flex: 0 0 32%;
-  }
-
-  .portrait-frame img {
+    flex: 0 0 36%;
     height: auto;
+    align-self: stretch;
   }
 
   .portrait-caption {
@@ -2294,6 +2326,7 @@ body.project-review-open {
 
   .proof-grid > div {
     flex-direction: column;
+    justify-content: start;
     gap: 4px;
     padding-inline: 8px;
     text-align: center;
@@ -2351,6 +2384,10 @@ body.project-review-open {
   .skill-list > div {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+
+  .skill-list dd {
+    padding-left: 26px;
   }
 
   .section-intro {
