@@ -3,72 +3,8 @@ const header = document.querySelector("[data-header]");
 const menuToggle = document.querySelector(".menu-toggle");
 const mobileMenu = document.querySelector(".mobile-menu");
 const year = document.querySelector("[data-current-year]");
-const intro = document.querySelector("[data-intro]");
-const introImage = document.querySelector("[data-intro-image]");
-const introSkip = document.querySelector("[data-intro-skip]");
 
 if (year) year.textContent = new Date().getFullYear();
-
-const wait = (duration) => new Promise((resolve) => window.setTimeout(resolve, duration));
-
-let introStopped = false;
-let introFinished = false;
-
-const finishIntro = () => {
-  if (introFinished) return;
-  introStopped = true;
-  introFinished = true;
-  window.removeEventListener("resize", setIntroMetrics);
-  intro?.classList.add("complete");
-  body.classList.remove("intro-running");
-  window.setTimeout(() => intro?.remove(), 520);
-};
-
-const setIntroMetrics = () => {
-  if (!intro) return;
-  intro.style.setProperty("--intro-exit-x", `${-(window.innerWidth / 2 + 48)}px`);
-};
-
-introSkip?.addEventListener("click", () => {
-  if (introStopped) return;
-  introStopped = true;
-  intro?.classList.add("closing");
-  window.setTimeout(finishIntro, 850);
-});
-
-const playIntro = async () => {
-  if (!intro || !introImage) {
-    intro?.remove();
-    return;
-  }
-
-  body.classList.add("intro-running");
-  setIntroMetrics();
-  window.addEventListener("resize", setIntroMetrics, { passive: true });
-
-  try {
-    await Promise.race([introImage.decode(), wait(2500)]);
-  } catch {
-    await wait(200);
-  }
-
-  if (introStopped) return;
-  intro.classList.add("ready");
-  await wait(700);
-  if (introStopped) return;
-  intro.classList.add("shrink");
-  await wait(1700);
-  if (introStopped) return;
-  setIntroMetrics();
-  intro.classList.add("exit");
-  await wait(1400);
-  if (introStopped) return;
-  intro.classList.add("closing");
-  await wait(850);
-  finishIntro();
-};
-
-playIntro();
 
 const setMenu = (isOpen) => {
   menuToggle?.setAttribute("aria-expanded", String(isOpen));
@@ -351,22 +287,6 @@ if (portraitHanger && header) {
   configureBadge();
 }
 
-const desktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-document.querySelectorAll(".proof-grid > div").forEach((card) => {
-  card.addEventListener("pointermove", (event) => {
-    if (!desktopPointer.matches || event.pointerType !== "mouse") return;
-
-    const { left, top } = card.getBoundingClientRect();
-    card.style.setProperty("--glass-x", `${event.clientX - left - card.clientLeft}px`);
-    card.style.setProperty("--glass-y", `${event.clientY - top - card.clientTop}px`);
-    card.classList.add("glass-hover");
-  }, { passive: true });
-
-  const restoreCorner = () => card.classList.remove("glass-hover");
-  card.addEventListener("pointerleave", restoreCorner);
-  card.addEventListener("pointercancel", restoreCorner);
-});
-
 const rainCanvas = document.querySelector("[data-about-rain]");
 
 if (rainCanvas) {
@@ -431,7 +351,7 @@ if (rainCanvas) {
       height = nextHeight;
       rainCanvas.width = width;
       rainCanvas.height = height;
-      const count = Math.min(64, Math.round(width / 20));
+      const count = Math.min(32, Math.round(width / 40));
       groups = [
         { count, color: "rgba(78, 139, 162, 0.36)", radius: 0.8, speed: 190, length: 10 },
         { count: Math.ceil(count / 2), color: "rgba(62, 139, 173, 0.56)", radius: 1.45, speed: 285, length: 18 },
@@ -748,8 +668,6 @@ if (projectReview?.showModal) {
   const reviewCategory = projectReview.querySelector("[data-review-category]");
   const reviewSummary = projectReview.querySelector("[data-review-summary]");
   const reviewDescription = projectReview.querySelector("[data-review-description]");
-  const desktopPreview = window.matchMedia("(min-width: 721px) and (hover: hover) and (pointer: fine)");
-  let closePreview;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const imageDuration = 5000;
   let trigger;
@@ -807,7 +725,7 @@ if (projectReview?.showModal) {
 
     const from = gallery.scrollLeft;
     const started = performance.now();
-    const duration = reducedMotion.matches ? 330 : 500;
+    const duration = reducedMotion.matches ? 1 : 500;
     const slide = (now) => {
       const elapsed = Math.min((now - started) / duration, 1);
       const eased = 1 - (1 - elapsed) ** 3;
@@ -951,66 +869,60 @@ if (projectReview?.showModal) {
     trigger?.focus({ preventScroll: true });
   });
 
-  document.querySelectorAll(".project-card").forEach((card) => {
+  document.querySelectorAll(".project-card").forEach((card, index) => {
     const title = card.querySelector(".project-copy h3").textContent.trim();
     const category = card.querySelector(".project-meta .caption-4").textContent.trim();
     const summary = card.querySelector(".project-copy p").textContent.trim();
-    const description = card.querySelector(".project-hover-copy .body-6").textContent.trim();
-    const preview = card.querySelector(".project-hover-detail");
-    const cover = preview.querySelector("figure");
+    const description = card.querySelector("[data-review-notes]").textContent.trim();
+    const cover = card.querySelector(".project-cover");
     const additional = card.querySelector("[data-review-images]");
     const projectLink = card.querySelector(":scope > .project-link");
     const actions = document.createElement("div");
     const button = document.createElement("button");
     actions.className = "project-card-actions";
-    button.className = "project-review-button project-review-trigger button-sm";
+    button.className = "project-review-trigger action-button button-sm";
     button.type = "button";
-    button.textContent = "ดูรีวิว";
-    button.setAttribute("aria-label", `ดูรีวิว ${title}`);
+    button.textContent = cover.hasAttribute("data-illustration") ? "ดูภาพจำลอง" : "ดูรายละเอียด";
+    button.setAttribute("aria-label", `${button.textContent} ${title}`);
     button.setAttribute("aria-haspopup", "dialog");
     button.setAttribute("aria-controls", projectReview.id);
     actions.append(button);
     if (projectLink) actions.append(projectLink);
-    card.insertBefore(actions, preview);
-    card.querySelector(".project-status")?.remove();
-    card.removeAttribute("tabindex");
-    card.classList.add("project-card--review");
-    preview.hidden = true;
-    preview.inert = true;
-    preview.setAttribute("aria-hidden", "true");
+    card.append(actions);
+    // Share the review button with its cover so the card has one keyboard stop.
+    button.id = `review-trigger-${index + 1}`;
+    const thumbnail = document.createElement("label");
+    thumbnail.className = "project-thumbnail";
+    thumbnail.htmlFor = button.id;
+    thumbnail.append(cover.querySelector("img").cloneNode());
+    cover.replaceWith(thumbnail);
 
-    const hidePreview = () => {
-      preview.hidden = true;
-      if (closePreview === hidePreview) closePreview = undefined;
-    };
-
-    const showPreview = () => {
-      if (!desktopPreview.matches || projectReview.open || closePreview === hidePreview) return;
-
-      closePreview?.();
-      closePreview = hidePreview;
-      preview.hidden = false;
-      const cardBounds = card.getBoundingClientRect();
-      const spaceAbove = cardBounds.top - (header?.getBoundingClientRect().bottom ?? 0);
-      const spaceBelow = window.innerHeight - cardBounds.bottom;
-      preview.classList.toggle("is-preview-below", spaceAbove < preview.offsetHeight + 12 && spaceBelow > spaceAbove);
-    };
-
-    card.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "mouse") showPreview();
-    });
-    card.addEventListener("pointerleave", () => {
-      if (!card.querySelector(":focus-visible")) hidePreview();
-    });
-    card.addEventListener("focusin", (event) => {
-      if (event.target.matches(":focus-visible")) showPreview();
-    });
-    card.addEventListener("focusout", (event) => {
-      if (!card.contains(event.relatedTarget) && !card.matches(":hover")) hidePreview();
-    });
+    // Keep the featured preview and the full review on the same slide.
+    let selectedSlide = 0;
+    const views = card.querySelector(".project-views");
+    if (views) {
+      const slides = [cover, ...additional.content.children];
+      slides.forEach((slide, position) => {
+        if (!slide.dataset.view) return;
+        const image = slide.querySelector("img");
+        const option = document.createElement("button");
+        option.type = "button";
+        const miniature = image.cloneNode();
+        miniature.alt = "";
+        option.setAttribute("aria-pressed", String(position === selectedSlide));
+        option.append(miniature, slide.dataset.view);
+        option.addEventListener("click", () => {
+          selectedSlide = position;
+          thumbnail.replaceChildren(image.cloneNode());
+          views.querySelector("[aria-pressed=true]").setAttribute("aria-pressed", "false");
+          option.setAttribute("aria-pressed", "true");
+        });
+        views.append(option);
+      });
+      views.hidden = false;
+    }
 
     button.addEventListener("click", () => {
-      closePreview?.();
       reviewTitle.textContent = title;
       reviewCategory.textContent = category;
       reviewSummary.textContent = summary;
@@ -1047,46 +959,9 @@ if (projectReview?.showModal) {
       projectReview.showModal();
       body.classList.add("project-review-open");
       projectReview.scrollTop = 0;
-      gallery.scrollLeft = 0;
+      gallery.scrollLeft = selectedSlide * gallery.clientWidth;
       updateGallery();
       galleryObserver?.observe(gallery);
     });
   });
-
-  desktopPreview.addEventListener("change", () => closePreview?.());
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closePreview?.();
-  });
-}
-
-const tagline = document.querySelector("[data-tagline]");
-
-if (tagline) {
-  const words = tagline.textContent.trim().split(/\s+/);
-  tagline.textContent = "";
-
-  words.forEach((word, index) => {
-    const span = document.createElement("span");
-    span.className = "tagline-word";
-    span.textContent = word;
-    tagline.append(span);
-    if (index < words.length - 1) tagline.append(" ");
-  });
-
-  const wordElements = tagline.querySelectorAll(".tagline-word");
-  if (!("IntersectionObserver" in window)) {
-    wordElements.forEach((word) => word.classList.add("active"));
-  } else {
-    const wordObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("active");
-          observer.unobserve(entry.target);
-        });
-      },
-      { rootMargin: "0px 0px -32%", threshold: 0.9 }
-    );
-    wordElements.forEach((word) => wordObserver.observe(word));
-  }
 }
