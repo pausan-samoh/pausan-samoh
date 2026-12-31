@@ -2,6 +2,8 @@ const body = document.body;
 const header = document.querySelector("[data-header]");
 const menuToggle = document.querySelector(".menu-toggle");
 const mobileMenu = document.querySelector(".mobile-menu");
+const menuBackdrop = document.querySelector(".menu-backdrop");
+const pageContent = document.querySelectorAll("body > :is(.skip-link, main, footer)");
 const year = document.querySelector("[data-current-year]");
 
 if (year) year.textContent = new Date().getFullYear();
@@ -42,11 +44,16 @@ const playIntro = () => {
 playIntro();
 
 const setMenu = (isOpen) => {
-  menuToggle?.setAttribute("aria-expanded", String(isOpen));
-  menuToggle?.setAttribute("aria-label", isOpen ? "ปิดเมนู" : "เปิดเมนู");
-  mobileMenu?.setAttribute("aria-hidden", String(!isOpen));
-  mobileMenu?.classList.toggle("open", isOpen);
-  if (mobileMenu) mobileMenu.inert = !isOpen;
+  if (!menuToggle || !mobileMenu || isOpen === body.classList.contains("menu-open")) return;
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "ปิดเมนู" : "เปิดเมนู");
+  menuToggle.querySelector(".button-sm").textContent = isOpen ? "ปิด" : "เมนู";
+  if (!isOpen && mobileMenu.contains(document.activeElement)) menuToggle.focus({ preventScroll: true });
+  mobileMenu.setAttribute("aria-hidden", String(!isOpen));
+  mobileMenu.classList.toggle("open", isOpen);
+  mobileMenu.inert = !isOpen;
+  pageContent.forEach((element) => { element.inert = isOpen; });
+  if (isOpen) mobileMenu.querySelector(".mobile-menu-content").scrollTop = 0;
   body.classList.toggle("menu-open", isOpen);
 };
 
@@ -55,8 +62,9 @@ menuToggle?.addEventListener("click", () => {
   setMenu(!isOpen);
 });
 
-mobileMenu?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => setMenu(false));
+menuBackdrop?.addEventListener("click", () => setMenu(false));
+header?.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenu(false);
 });
 
 document.addEventListener("keydown", (event) => {
@@ -358,19 +366,19 @@ const syncNavIndicator = (link = desktopNav?.querySelector('[aria-current="locat
 };
 
 if (navSections.length) {
-  let activeSection;
+  let activeSection = null;
   let navFrame;
 
   const updateActiveSection = () => {
     navFrame = undefined;
     const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    const current = navSections.find((section) => section.getBoundingClientRect().top <= scrollPadding + 24)
-      ?? navSections[navSections.length - 1];
+    const current = navSections.find((section) => section.getBoundingClientRect().top <= scrollPadding + 24);
     if (current === activeSection) return;
 
     activeSection = current;
     navLinks.forEach((link) => {
-      if (link.hash === `#${current.id}`) link.setAttribute("aria-current", "location");
+      const section = current ?? (desktopNav.contains(link) ? navSections[navSections.length - 1] : null);
+      if (section && link.hash === `#${section.id}`) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
     syncNavIndicator();
@@ -896,5 +904,38 @@ if (projectReview?.showModal) {
       updateGallery();
       galleryObserver?.observe(gallery);
     });
+  });
+}
+
+const cursorLabel = document.querySelector(".cursor-label");
+if (cursorLabel) {
+  const canHover = window.matchMedia("(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)");
+  const hideLabel = () => cursorLabel.classList.remove("is-visible");
+  const gap = 16;
+  let maxX, maxY, height;
+
+  document.querySelectorAll(".project-thumbnail, [data-portrait-badge]").forEach((target) => {
+    // Each thumbnail is a label for its review button, including mockups.
+    const text = target.control?.textContent ?? "ลากเพื่อแกว่ง";
+    target.addEventListener("pointermove", (event) => {
+      if (!canHover.matches || event.pointerType !== "mouse" || event.buttons) return;
+      if (!cursorLabel.classList.contains("is-visible")) {
+        if (target.hasAttribute("data-portrait-badge") && !portraitHanger.hasAttribute("data-draggable")) return;
+        cursorLabel.textContent = text;
+        height = cursorLabel.offsetHeight;
+        maxX = document.documentElement.clientWidth - cursorLabel.offsetWidth - 8;
+        maxY = window.innerHeight - height - 8;
+        cursorLabel.classList.add("is-visible");
+      }
+      const x = Math.min(event.clientX + gap, maxX);
+      const y = event.clientY + gap > maxY ? event.clientY - gap - height : event.clientY + gap;
+      cursorLabel.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    target.addEventListener("pointerleave", hideLabel);
+  });
+
+  canHover.addEventListener("change", hideLabel);
+  ["pointerdown", "pointercancel", "keydown", "blur", "resize", "scroll"].forEach((type) => {
+    window.addEventListener(type, hideLabel, { passive: true });
   });
 }

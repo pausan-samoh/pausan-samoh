@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=coop-2027-4" />
+  <link rel="stylesheet" href="css/styles.css?v=coop-2027-7" />
 </head>
 
 <body>
@@ -80,23 +80,42 @@
     <span class="header-hook" data-portrait-anchor aria-hidden="true"></span>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="เปิดเมนู">
-      <span></span>
-      <span></span>
+      <span class="button-sm">เมนู</span>
+      <span class="menu-icon" aria-hidden="true"></span>
     </button>
-  </header>
 
-  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
-    <nav aria-label="เมนูมือถือ">
-      <a class="heading-4" href="#work"><span>01</span>ผลงาน</a>
-      <a class="heading-4" href="#bim"><span>02</span>โปรเจกต์ BIM</a>
-      <a class="heading-4" href="#skills"><span>03</span>ทักษะ</a>
-      <a class="heading-4" href="#about"><span>04</span>เกี่ยวกับผม</a>
-      <a class="heading-4" href="#process"><span>05</span>วิธีทำงาน</a>
-    </nav>
-    <a class="button button-primary button-md action-button" href="mailto:fauzan.samoh@gmail.com?subject=พูดคุยเรื่องสหกิจศึกษา">
-      เริ่มคุยเรื่องสหกิจ
-    </a>
-  </div>
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+      <div class="mobile-menu-content">
+        <nav aria-label="เมนูมือถือ">
+          <a href="#work">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12h18M12 11v3"/></svg>
+            ผลงาน
+          </a>
+          <a href="#bim">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12m9-5-9 5-9-5"/></svg>
+            โปรเจกต์ BIM
+          </a>
+          <a href="#skills">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></svg>
+            ทักษะ
+          </a>
+          <a href="#about">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+            เกี่ยวกับผม
+          </a>
+          <a href="#process">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 2 2 4-4m-6 12 2 2 4-4M13 7h8m-8 10h8"/></svg>
+            วิธีทำงาน
+          </a>
+        </nav>
+        <div class="mobile-menu-actions">
+          <a class="action-button action-secondary button-sm" href="assets/resume/Resume_Sy.pdf">เรซูเม่ (PDF)</a>
+          <a class="action-button button-primary button-sm" href="mailto:fauzan.samoh@gmail.com?subject=พูดคุยเรื่องสหกิจศึกษา">ส่งอีเมล</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="menu-backdrop" aria-hidden="true"></div>
 
   <main id="main">
     <section class="hero-stage" id="top" aria-labelledby="hero-title">
@@ -144,7 +163,7 @@
         <div class="hero-visual reveal" data-portrait-hanger>
           <span class="portrait-cord" data-portrait-cord aria-hidden="true"></span>
           <div class="portrait-badge" data-portrait-badge>
-            <button class="portrait-handle" type="button" data-portrait-handle title="ลากบัตรโปรไฟล์"
+            <button class="portrait-handle" type="button" data-portrait-handle
               aria-label="ลากหรือกดเพื่อแกว่งการ์ดโปรไฟล์" hidden>
               <span class="portrait-eyelet" aria-hidden="true"></span>
               <span class="portrait-drag-label caption-4" aria-hidden="true">ลากการ์ด</span>
@@ -855,7 +874,8 @@
     <p class="footer-copy caption-5">© <span data-current-year></span> Fauzan Samoh. สงวนลิขสิทธิ์</p>
   </footer>
 
-  <script src="js/script.js?v=coop-2027-4"></script>
+  <span class="cursor-label button-sm" aria-hidden="true"></span>
+  <script src="js/script.js?v=coop-2027-7"></script>
 </body>
 
 </html>
