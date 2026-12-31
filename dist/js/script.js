@@ -6,6 +6,41 @@ const year = document.querySelector("[data-current-year]");
 
 if (year) year.textContent = new Date().getFullYear();
 
+const playIntro = () => {
+  const intro = document.querySelector(".intro");
+  const avatar = header?.querySelector(".brand-avatar");
+  const animation = intro?.getAnimations().find((item) => item.animationName === "intro-end");
+  if (!animation || !avatar) {
+    intro?.remove();
+    return;
+  }
+
+  // Layout offsets give the final position even while the navbar is scaling in.
+  const alignAvatar = () => {
+    const x = header.offsetLeft + header.clientLeft + avatar.offsetLeft + avatar.offsetWidth / 2;
+    const y = header.offsetTop + header.clientTop + avatar.offsetTop + avatar.offsetHeight / 2;
+    intro.style.setProperty("--intro-x", (x - intro.clientWidth / 2) + "px");
+    intro.style.setProperty("--intro-y", (y - intro.clientHeight / 2) + "px");
+  };
+  alignAvatar();
+  const observer = new ResizeObserver(alignAvatar);
+  observer.observe(header);
+  window.addEventListener("resize", alignAvatar);
+
+  const finish = () => {
+    observer.disconnect();
+    window.removeEventListener("resize", alignAvatar);
+    intro.remove();
+    document.removeEventListener("keydown", finish);
+    window.removeEventListener("pointerdown", finish);
+  };
+  animation.finished.then(finish, finish);
+  document.addEventListener("keydown", finish);
+  window.addEventListener("pointerdown", finish);
+};
+
+playIntro();
+
 const setMenu = (isOpen) => {
   menuToggle?.setAttribute("aria-expanded", String(isOpen));
   menuToggle?.setAttribute("aria-label", isOpen ? "ปิดเมนู" : "เปิดเมนู");
@@ -107,14 +142,13 @@ if (portraitHanger && header) {
   };
 
   const startIdleSway = () => {
-    if (!badgeInView || drag || swingFrame !== undefined || idleFrame !== undefined) return;
+    if (reduceBadgeMotion.matches || !badgeInView || drag || swingFrame !== undefined || idleFrame !== undefined) return;
 
     const started = performance.now();
     const sway = (now) => {
       const elapsed = now - started;
-      const reduced = reduceBadgeMotion.matches;
-      const cycle = reduced ? 8400 : 6400;
-      const amplitude = reduced ? 8 : 16;
+      const cycle = 6400;
+      const amplitude = 6;
       const easeIn = Math.min(elapsed / 1100, 1);
       const x = amplitude * Math.sin(elapsed * 2 * Math.PI / cycle) * easeIn;
       const y = -(x * x) / (2 * Math.max(attach.y - pivot.y, 32));
@@ -140,7 +174,7 @@ if (portraitHanger && header) {
     };
     paintBadge(position.x, position.y, badgeTilt(position.x, position.y));
     badgeInView = bounds.bottom > headerBounds.bottom && bounds.top < window.innerHeight;
-    if (badgeInView) {
+    if (badgeInView && !reduceBadgeMotion.matches) {
       startIdleSway();
     } else if (idleFrame !== undefined) {
       stopIdleSway();
@@ -276,6 +310,7 @@ if (portraitHanger && header) {
   };
 
   desktopBadge.addEventListener("change", configureBadge);
+  reduceBadgeMotion.addEventListener("change", queueMeasure);
   window.addEventListener("scroll", queueMeasure, { passive: true });
   window.addEventListener("resize", queueMeasure, { passive: true });
   header.addEventListener("animationend", queueMeasure);
@@ -287,109 +322,7 @@ if (portraitHanger && header) {
   configureBadge();
 }
 
-const rainCanvas = document.querySelector("[data-about-rain]");
-
-if (rainCanvas) {
-  const desktopRain = window.matchMedia("(min-width: 961px) and (hover: hover) and (pointer: fine)");
-  const reducedRainMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const wind = 0.055;
-  let rainContext;
-  let groups = [];
-  let width = 0;
-  let height = 0;
-  let visible = !("IntersectionObserver" in window);
-  let frame;
-  let previousTime;
-
-  const randomX = () => Math.random() * (width + height * wind) - height * wind;
-
-  const drawRain = (seconds = 0) => {
-    rainContext.clearRect(0, 0, width, height);
-    for (const { drops, color, radius } of groups) {
-      rainContext.beginPath();
-      rainContext.fillStyle = color;
-      for (const drop of drops) {
-        drop.y += drop.speed * seconds;
-        if (drop.y - drop.length > height) {
-          drop.x = randomX();
-          drop.y = -Math.random() * 64;
-        }
-        const x = drop.x + drop.y * wind;
-        const y = drop.y;
-        const tipX = x - drop.length * wind;
-        const tipY = y - drop.length;
-        rainContext.moveTo(tipX, tipY);
-        rainContext.quadraticCurveTo(x + radius, y - drop.length * 0.32, x + radius, y);
-        rainContext.quadraticCurveTo(x, y + radius * 2, x - radius, y);
-        rainContext.quadraticCurveTo(x - radius, y - drop.length * 0.32, tipX, tipY);
-      }
-      rainContext.fill();
-    }
-  };
-
-  const animateRain = (now) => {
-    const seconds = previousTime === undefined ? 0 : Math.min((now - previousTime) / 1000, 0.05);
-    previousTime = now;
-    drawRain(seconds);
-    frame = window.requestAnimationFrame(animateRain);
-  };
-
-  const syncRain = () => {
-    window.cancelAnimationFrame(frame);
-    previousTime = undefined;
-    if (!desktopRain.matches || !visible || document.hidden) return;
-
-    const nextWidth = rainCanvas.clientWidth;
-    const nextHeight = rainCanvas.clientHeight;
-    if (!nextWidth || !nextHeight) return;
-
-    rainContext ??= rainCanvas.getContext("2d");
-    if (!rainContext) return;
-
-    if (width !== nextWidth || height !== nextHeight) {
-      width = nextWidth;
-      height = nextHeight;
-      rainCanvas.width = width;
-      rainCanvas.height = height;
-      const count = Math.min(32, Math.round(width / 40));
-      groups = [
-        { count, color: "rgba(78, 139, 162, 0.36)", radius: 0.8, speed: 190, length: 10 },
-        { count: Math.ceil(count / 2), color: "rgba(62, 139, 173, 0.56)", radius: 1.45, speed: 285, length: 18 },
-      ].map((layer) => ({
-        color: layer.color,
-        radius: layer.radius,
-        drops: Array.from({ length: layer.count }, () => ({
-          x: randomX(),
-          y: Math.random() * height,
-          speed: layer.speed + Math.random() * 78,
-          length: layer.length + Math.random() * 6,
-        })),
-      }));
-    }
-
-    drawRain();
-    if (!reducedRainMotion.matches) frame = window.requestAnimationFrame(animateRain);
-  };
-
-  if ("IntersectionObserver" in window) {
-    const rainObserver = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      syncRain();
-    });
-    rainObserver.observe(rainCanvas);
-  }
-
-  if ("ResizeObserver" in window) {
-    new ResizeObserver(syncRain).observe(rainCanvas);
-  }
-  window.addEventListener("resize", syncRain, { passive: true });
-  document.addEventListener("visibilitychange", syncRain);
-  desktopRain.addEventListener("change", syncRain);
-  reducedRainMotion.addEventListener("change", syncRain);
-  syncRain();
-}
-
-const revealItems = document.querySelectorAll(".reveal, .reveal-group");
+const revealItems = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {

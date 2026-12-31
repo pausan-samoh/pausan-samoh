@@ -35,15 +35,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=coop-2027-2" />
+  <link rel="stylesheet" href="css/styles.css?v=coop-2027-4" />
 </head>
 
 <body>
   <a class="skip-link button-sm" href="#main">ข้ามไปยังเนื้อหา</a>
 
+  <div class="intro" aria-hidden="true">
+    <div class="intro-avatar">
+      <img src="assets/profile/fauzan-samoh.jpg" alt="" width="120" height="120" fetchpriority="high" />
+    </div>
+    <div class="intro-name">
+      <strong>Fauzan Samoh</strong>
+      <span class="button-sm">Full Stack Developer</span>
+    </div>
+  </div>
+
   <header class="site-header" data-header>
     <a class="brand" href="#top" aria-label="Fauzan Samoh, Full Stack Developer — กลับไปด้านบน">
-      <span class="brand-mark brand-avatar" aria-hidden="true">
+      <span class="brand-avatar" aria-hidden="true">
         <img src="assets/profile/fauzan-samoh.jpg" alt="" width="80" height="80" />
       </span>
       <span class="brand-copy">
@@ -131,7 +141,7 @@
           </div>
         </div>
 
-        <div class="hero-visual reveal" data-delay="1" data-portrait-hanger>
+        <div class="hero-visual reveal" data-portrait-hanger>
           <span class="portrait-cord" data-portrait-cord aria-hidden="true"></span>
           <div class="portrait-badge" data-portrait-badge>
             <button class="portrait-handle" type="button" data-portrait-handle title="ลากบัตรโปรไฟล์"
@@ -150,11 +160,6 @@
             </div>
           </div>
         </div>
-
-        <a class="scroll-cue caption-3" href="#highlights">
-          เลื่อนดูผลงาน
-          <span aria-hidden="true"></span>
-        </a>
       </div>
     </section>
 
@@ -180,21 +185,19 @@
         <defs>
           <path id="section-curve-wash" d="M0 0H1440V112C1260 120 1120 98 940 104S655 129 491 103 226 17 0 46Z" />
           <path id="section-curve-canvas" d="M0 0H1440V101C1260 109 1120 88 940 94S655 113 491 87 226 1 0 30Z" />
-          <path id="section-curve-line" pathLength="1" d="M0 30C226 1 327 61 491 87S760 100 940 94 1260 109 1440 101" />
         </defs>
         <use class="section-curve-wash" href="#section-curve-wash" />
         <use class="section-curve-canvas" href="#section-curve-canvas" />
-        <use class="section-curve-line" href="#section-curve-line" />
       </svg>
       <div class="shell">
-        <div class="section-intro reveal-group">
+        <div class="section-intro reveal">
           <p class="section-kicker caption-3">01 · ผลงาน</p>
           <h2 class="heading-2" id="work-title">10 โปรเจกต์เว็บ</h2>
           <p class="body-3">ผมพัฒนา SLGE Services ทั้งระบบ ส่วนงานกับทีม WUSAB ผมช่วยออกแบบขั้นตอนการใช้งานและพัฒนาหน้าเว็บ</p>
         </div>
 
         <div class="project-list">
-          <article class="project-card project-featured reveal">
+          <article class="project-card project-featured">
             <div class="project-meta">
               <span class="caption-3">01</span>
               <span class="caption-4">พัฒนาทั้งระบบ · PHP และ Laravel</span>
@@ -250,7 +253,7 @@
             </template>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card">
             <div class="project-meta">
               <span class="caption-3">02</span>
               <span class="caption-4">คู่มือนักศึกษาใหม่ · PHP</span>
@@ -292,7 +295,7 @@
             </template>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card">
             <div class="project-meta">
               <span class="caption-3">03</span>
               <span class="caption-4">โปรเจกต์ส่วนตัว</span>
@@ -319,7 +322,7 @@
             </template>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card">
             <div class="project-meta">
               <span class="caption-3">04</span>
               <span class="caption-4">เว็บไซต์ละครเวที</span>
@@ -379,7 +382,7 @@
             </template>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card">
             <div class="project-meta">
               <span class="caption-3">05</span>
               <span class="caption-4">หน้าจอสำหรับผู้ชม</span>
@@ -406,7 +409,7 @@
             </template>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card">
             <div class="project-meta">
               <span class="caption-3">06</span>
               <span class="caption-4">ทีม WUSAB · Laravel</span>
@@ -422,7 +425,7 @@
             </figure>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card">
             <div class="project-meta">
               <span class="caption-3">07</span>
               <span class="caption-4">ออกแบบเว็บ · แบบฟอร์ม</span>
@@ -483,7 +486,7 @@
             </template>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card">
             <div class="project-meta">
               <span class="caption-3">08</span>
               <span class="caption-4">ทีม WUSAB · UX/UI</span>
@@ -550,7 +553,7 @@
             </template>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card">
             <div class="project-meta">
               <span class="caption-3">09</span>
               <span class="caption-4">ทีม WUSAB · Laravel</span>
@@ -566,7 +569,7 @@
             </figure>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card">
             <div class="project-meta">
               <span class="caption-3">10</span>
               <span class="caption-4">ทีม WUSAB · Laravel</span>
@@ -622,10 +625,9 @@
       <svg class="section-curve" viewBox="0 0 1440 128" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <use class="section-curve-wash" href="#section-curve-wash" />
         <use class="section-curve-canvas" href="#section-curve-canvas" />
-        <use class="section-curve-line" href="#section-curve-line" />
       </svg>
       <div class="shell bim-layout">
-        <div class="reveal">
+        <div>
           <p class="section-kicker caption-3">02 · กำลังพัฒนา · ทีม 3 คน</p>
           <h2 class="heading-2" id="bim-title">ถอดปริมาณวัสดุจากแบบจำลองอาคาร (BIM)</h2>
           <p class="body-3">ทีมเรากำลังพัฒนาเครื่องมือที่อ่านข้อมูลจาก Navisworks เพื่อคำนวณปริมาณวัสดุ จับคู่ราคา และจัดทำบัญชีแสดงปริมาณงานและราคา (BOQ)</p>
@@ -675,35 +677,8 @@
     </section>
 
     <section class="about section" id="about" aria-labelledby="about-title">
-      <div class="about-weather" aria-hidden="true">
-        <canvas class="about-rain" data-about-rain></canvas>
-        <svg class="about-clouds" viewBox="0 0 1440 160" preserveAspectRatio="none" focusable="false">
-          <g class="about-clouds-back">
-            <ellipse cx="86" cy="18" rx="245" ry="127" />
-            <ellipse cx="491" cy="17" rx="255" ry="113" />
-            <ellipse cx="888" cy="18" rx="260" ry="130" />
-            <ellipse cx="1294" cy="17" rx="270" ry="119" />
-          </g>
-          <g class="about-clouds-middle">
-            <ellipse cx="-10" cy="11" rx="196" ry="108" />
-            <ellipse cx="333" cy="12" rx="243" ry="106" />
-            <ellipse cx="718" cy="13" rx="227" ry="96" />
-            <ellipse cx="1086" cy="12" rx="238" ry="106" />
-            <ellipse cx="1435" cy="12" rx="190" ry="103" />
-          </g>
-          <g class="about-clouds-front">
-            <rect width="1440" height="22" />
-            <ellipse cx="65" cy="10" rx="185" ry="75" />
-            <ellipse cx="354" cy="10" rx="190" ry="78" />
-            <ellipse cx="643" cy="9" rx="170" ry="65" />
-            <ellipse cx="911" cy="12" rx="194" ry="76" />
-            <ellipse cx="1214" cy="11" rx="192" ry="70" />
-            <ellipse cx="1480" cy="10" rx="154" ry="61" />
-          </g>
-        </svg>
-      </div>
       <div class="shell">
-        <div class="about-intro reveal-group">
+        <div class="about-intro">
           <div class="about-intro-copy">
             <p class="section-kicker caption-3">04 · เกี่ยวกับผม</p>
             <h2 class="heading-2" id="about-title">จากเว็บแรกสู่งานกับทีม</h2>
@@ -720,7 +695,7 @@
         <ol class="about-timeline" aria-label="เส้นทางการเรียนและการทำงาน">
           <li class="about-milestone">
             <span class="about-year caption-3">ปี 1</span>
-            <article class="about-chapter about-chapter--year-one reveal">
+            <article class="about-chapter about-chapter--year-one">
               <div>
                 <h3 class="heading-6">เรียนรู้การพัฒนาเว็บกับทีม</h3>
                 <p class="body-3">ผมเรียนรู้ Laravel และ GitHub จากรุ่นพี่ฝ่ายไอทีขององค์การนักศึกษา (WUSAB) และช่วยทีมพัฒนาหน้าจอสำหรับระบบลงคะแนน 3 งานและเว็บกิจกรรม 2 งาน</p>
@@ -771,7 +746,7 @@
           </li>
           <li class="about-milestone">
             <span class="about-year caption-3">ปี 2</span>
-            <article class="about-chapter reveal">
+            <article class="about-chapter">
               <h3 class="heading-6">พัฒนาระบบบริการนักศึกษาด้วยตัวเอง</h3>
               <p class="body-3">หลังจากทำเว็บ Fresh Start Event ให้นักศึกษาใหม่ดูกำหนดการ ผมรับผิดชอบ SLGE Services ทั้งระบบ ทั้งหน้าที่นักศึกษาใช้งานและระบบหลังบ้านของเจ้าหน้าที่</p>
               <div class="story-photos story-photos--scholarship">
@@ -792,14 +767,14 @@
           </li>
           <li class="about-milestone">
             <span class="about-year caption-3">ปี 3</span>
-            <article class="about-chapter reveal">
+            <article class="about-chapter">
               <h3 class="heading-6">ออกแบบจากมุมมองของผู้ชม</h3>
               <p class="body-3">ผมออกแบบผังที่นั่งให้ผู้ชมละครเห็นตำแหน่งที่นั่งเทียบกับเวที และทำตารางคะแนนให้ผู้ชมการแข่งขันตอบคำถามไอทีติดตามอันดับได้ระหว่างแข่ง</p>
             </article>
           </li>
           <li class="about-milestone">
             <span class="about-year caption-3">สหกิจ</span>
-            <article class="about-chapter about-chapter--next reveal">
+            <article class="about-chapter">
               <h3 class="heading-6">สิ่งที่อยากเรียนรู้จากทีม</h3>
               <p class="body-3">ผมอยากฝึกอ่านโค้ดของเพื่อนร่วมทีม เรียนรู้จากการรีวิวโค้ด และมีส่วนร่วมในการทดสอบระบบก่อนเปิดใช้งาน</p>
               <a class="about-work-link action-button button-sm" href="#contact">ติดต่อเรื่องสหกิจ</a>
@@ -813,7 +788,7 @@
       <p class="section-kicker caption-3">05 · วิธีทำงาน</p>
       <h2 class="heading-2" id="process-title">วิธีที่ผมแก้ปัญหาในแต่ละโปรเจกต์</h2>
       <ol class="process-list">
-        <li class="reveal">
+        <li>
           <div>
             <p class="process-label button-sm">Fresh Start Event</p>
             <h3 class="heading-5">เปิดเว็บให้ทันวันจัดกิจกรรม</h3>
@@ -824,7 +799,7 @@
             <div><dt>ผลลัพธ์</dt><dd>นักศึกษาค้นหากำหนดการได้โดยไม่ต้องสร้างฐานข้อมูลแยก</dd></div>
           </dl>
         </li>
-        <li class="reveal">
+        <li>
           <div>
             <p class="process-label button-sm">SLGE Services</p>
             <h3 class="heading-5">เช็กวันว่างก่อนกรอกแบบฟอร์ม</h3>
@@ -835,7 +810,7 @@
             <div><dt>ผลลัพธ์</dt><dd>นักศึกษาเช็กวันได้ทันทีในหน้าจองห้องโดยไม่ต้องสลับหน้า</dd></div>
           </dl>
         </li>
-        <li class="reveal">
+        <li>
           <div>
             <p class="process-label button-sm">Python · BIM</p>
             <h3 class="heading-5">ตรวจหน่วยก่อนคำนวณ</h3>
@@ -850,7 +825,7 @@
     </section>
 
     <section class="contact shell section" id="contact" aria-labelledby="contact-title">
-      <div class="contact-card reveal-group">
+      <div class="contact-card reveal">
         <p class="section-kicker caption-3">06 · ติดต่อ</p>
         <h2 class="heading-2" id="contact-title">สนใจร่วมงานกับผมไหมครับ?</h2>
         <p class="body-3">ผมกำลังมองหาที่ฝึกสหกิจในตำแหน่ง Full Stack Developer พร้อมเริ่มงานตั้งแต่ <time datetime="2027-04-12">12 เมษายน 2570</time></p>
@@ -869,7 +844,6 @@
   <footer class="site-footer shell">
     <div class="footer-main">
       <a class="brand" href="#top" aria-label="กลับไปด้านบน">
-        <span class="brand-mark" aria-hidden="true">FS</span>
         <span class="brand-name title-4">Fauzan Samoh</span>
       </a>
       <p class="body-6">Full Stack Developer · ประเทศไทย</p>
@@ -881,7 +855,7 @@
     <p class="footer-copy caption-5">© <span data-current-year></span> Fauzan Samoh. สงวนลิขสิทธิ์</p>
   </footer>
 
-  <script src="js/script.js?v=coop-2027-2"></script>
+  <script src="js/script.js?v=coop-2027-4"></script>
 </body>
 
 </html>
